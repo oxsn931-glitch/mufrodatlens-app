@@ -1,0 +1,342 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Konfirmasi Keluar — MufrodatLens</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F59E0B',
+        'success': '#0F766E',
+        'warning': '#B45309',
+        'light-primary': '#0F766E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#99F6E4',
+        'light-on-primary-container': '#064E3B',
+        'light-secondary': '#B45309',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDE68A',
+        'light-on-secondary-container': '#78350F',
+        'light-tertiary': '#5B21B6',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E0E7FF',
+        'light-on-tertiary-container': '#312E81',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#E0F4F5',
+        'light-on-background': '#0F3554',
+        'light-surface': '#E0F4F5',
+        'light-surface-dim': '#BFE7EA',
+        'light-surface-bright': '#EDF9FA',
+        'light-surface-container-lowest': '#FFFDF4',
+        'light-surface-container-low': '#FFF6DF',
+        'light-surface-container': '#D4F0F2',
+        'light-surface-container-high': '#C6E8EC',
+        'light-surface-container-highest': '#B8E0E5',
+        'light-on-surface': '#0F3554',
+        'light-surface-variant': '#FFE8B3',
+        'light-on-surface-variant': '#334E68',
+        'light-outline': '#4A6B82',
+        'light-outline-variant': '#93C5D6',
+        'light-inverse-surface': '#0F3554',
+        'light-inverse-on-surface': '#E0F4F5',
+        'light-inverse-primary': '#5EEAD4',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#9BD0CE',
+        'dark-on-primary': '#0D4847',
+        'dark-primary-container': '#255A59',
+        'dark-on-primary-container': '#B8EDEB',
+        'dark-secondary': '#FFB95F',
+        'dark-on-secondary': '#5C3800',
+        'dark-secondary-container': '#563400',
+        'dark-on-secondary-container': '#FFAF40',
+        'dark-tertiary': '#9093FF',
+        'dark-on-tertiary': '#080079',
+        'dark-tertiary-container': '#7073FF',
+        'dark-on-tertiary-container': '#000000',
+        'dark-error': '#FA746F',
+        'dark-on-error': '#490006',
+        'dark-error-container': '#871F21',
+        'dark-on-error-container': '#FF9993',
+        'dark-background': '#000F21',
+        'dark-on-background': '#D7E6FF',
+        'dark-surface': '#000F21',
+        'dark-surface-dim': '#000F21',
+        'dark-surface-bright': '#002D53',
+        'dark-surface-container-lowest': '#000000',
+        'dark-surface-container-low': '#00142A',
+        'dark-surface-container': '#001A34',
+        'dark-surface-container-high': '#00203E',
+        'dark-surface-container-highest': '#002749',
+        'dark-on-surface': '#D7E6FF',
+        'dark-surface-variant': '#002749',
+        'dark-on-surface-variant': '#8AADDC',
+        'dark-outline': '#5477A4',
+        'dark-outline-variant': '#244A73',
+        'dark-inverse-surface': '#F8F9FF',
+        'dark-inverse-on-surface': '#46566C',
+        'dark-inverse-primary': '#336766',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Amiri"', 'sans-serif'],
+        'arabic': ['"Amiri"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'arabic-display': ['36px', { lineHeight: '52px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-display-mobile': ['32px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-lg': ['24px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0F766E"><link rel="apple-touch-icon" href="../ikon/ikon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"></head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <!-- Mobile Exit Confirmation Shell -->
+  <main class="min-h-[100dvh] w-full max-w-md mx-auto bg-gradient-to-b from-light-surface via-light-surface-container-low to-light-primary-container px-gutter-xl py-section flex flex-col items-center justify-between relative overflow-x-hidden" data-stitch-vh="min-h-[100dvh]===min-h-screen">
+
+    <!-- Top Back Button & Arabic Farewell Pill -->
+    <header class="w-full flex items-center justify-between gap-gutter-md">
+      <a href="../scan-kamera-utama/ScanKameraUtama.html" aria-label="Kembali ke halaman scan" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-variant transition-colors duration-state-change shadow-sm">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <button id="farewell-audio-btn" type="button" aria-label="Putar ucapan sampai jumpa dalam bahasa Arab" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant shadow-sm hover:bg-light-surface-variant transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">volume_up</span>
+        <span dir="rtl" lang="ar" class="font-arabic text-title-lg leading-none pt-gutter-xs" data-design-text-token="title-lg">إِلَى اللِّقَاءِ</span>
+      </button>
+    </header>
+
+    <!-- Center Exit Confirmation Card -->
+    <section id="confirm-card" aria-label="Konfirmasi Keluar Aplikasi" class="w-full bg-light-surface-container-lowest rounded-xl p-gutter-xl border border-light-outline-variant shadow-md flex flex-col items-center text-center gap-gutter-lg">
+
+      <!-- Friendly Icon Badge -->
+      <div class="relative flex items-center justify-center">
+        <div class="w-20 h-20 rounded-xl bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-display-lg text-light-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">waving_hand</span>
+        </div>
+        <span class="absolute -bottom-2 -right-2 w-8 h-8 rounded-full bg-light-primary-container border border-light-outline-variant flex items-center justify-center text-light-on-primary-container">
+          <span class="material-symbols-outlined text-title-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+        </span>
+      </div>
+
+      <!-- Heading & Reassuring Copy -->
+      <div class="flex flex-col items-center gap-gutter-xs">
+        <h1 class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">
+          Yakin mau keluar?
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-xs" data-design-text-token="body-md">
+          Semua mufrodat yang sudah kamu simpan tetap aman dan siap dipelajari lagi kapan saja.
+        </p>
+      </div>
+
+      <!-- Learning Progress Summary -->
+      <div class="w-full grid grid-cols-2 gap-gutter-md">
+        <div class="bg-light-primary-container rounded-md p-gutter-md border border-light-outline-variant flex flex-col items-center gap-gutter-xs">
+          <span id="exit-scanned-count" class="font-mono text-title-lg text-light-on-primary-container tabular-nums" data-design-text-token="title-lg">6</span>
+          <span class="font-label text-label-sm text-light-on-primary-container" data-design-text-token="label-sm">Objek Dipindai</span>
+        </div>
+        <div class="bg-light-tertiary-container rounded-md p-gutter-md border border-light-outline-variant flex flex-col items-center gap-gutter-xs">
+          <span id="exit-saved-count" class="font-mono text-title-lg text-light-on-tertiary-container tabular-nums" data-design-text-token="title-lg">6</span>
+          <span class="font-label text-label-sm text-light-on-tertiary-container" data-design-text-token="label-sm">Kata Tersimpan</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="w-full flex flex-col gap-gutter-sm pt-gutter-xs">
+        <!-- COMPONENT: button-with-icon -->
+        <a href="../scan-kamera-utama/ScanKameraUtama.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container hover:text-light-on-primary-container transition-colors duration-state-change shadow-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">center_focus_strong</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Lanjut Belajar</span>
+        </a>
+
+        <button id="confirm-exit-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-error-container hover:text-light-on-error-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Ya, Keluar Aplikasi</span>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- Goodbye State (shown after confirming exit) -->
+    <section id="goodbye-card" hidden aria-label="Pesan Sampai Jumpa" class="w-full bg-light-surface-container-lowest rounded-xl p-gutter-xl border border-light-outline-variant shadow-md flex flex-col items-center text-center gap-gutter-lg">
+      <div class="w-20 h-20 rounded-xl bg-light-primary-container text-light-on-primary-container border border-light-outline-variant flex items-center justify-center shadow-sm">
+        <span class="material-symbols-outlined text-display-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">sentiment_satisfied</span>
+      </div>
+      <div class="flex flex-col items-center gap-gutter-xs">
+        <p dir="rtl" lang="ar" class="font-arabic text-arabic-display-mobile text-light-primary pt-gutter-xs" data-design-text-token="arabic-display-mobile">إِلَى اللِّقَاءِ</p>
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Sampai jumpa lagi!</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-xs" data-design-text-token="body-md">
+          Terima kasih sudah belajar mufrodat hari ini. Semangat terus belajar bahasa Arabnya!
+        </p>
+      </div>
+      <a href="../splash-loading/SplashLoading.html" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container hover:text-light-on-primary-container transition-colors duration-state-change shadow-sm">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Buka Aplikasi Lagi</span>
+      </a>
+    </section>
+
+    <!-- Bottom Helper Note -->
+    <p class="font-body text-body-sm text-light-on-primary-container text-center" data-design-text-token="body-sm">
+      Ilal-liqā&#39;i — Sampai bertemu kembali
+    </p>
+
+  </main>
+
+  <script>
+    (function () {
+      const farewellBtn = document.getElementById('farewell-audio-btn');
+      const confirmCard = document.getElementById('confirm-card');
+      const goodbyeCard = document.getElementById('goodbye-card');
+      const exitBtn = document.getElementById('confirm-exit-btn');
+
+      function speakFarewell() {
+        if ('speechSynthesis' in window) {
+          try {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance('إِلَى اللِّقَاءِ');
+            utter.lang = 'ar-SA';
+            utter.rate = 0.9;
+            window.speechSynthesis.speak(utter);
+          } catch (_) {}
+        }
+      }
+
+      if (farewellBtn) {
+        farewellBtn.addEventListener('click', speakFarewell);
+      }
+
+      function readJSON(key, fallback) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function syncExitStats() {
+        const scannedEl = document.getElementById('exit-scanned-count');
+        const savedEl = document.getElementById('exit-saved-count');
+        const builtInKeys = ['book', 'pen', 'desk', 'chair', 'cup', 'bag'];
+
+        let isHistoryCleared = false;
+        try { isHistoryCleared = window.localStorage.getItem('mufrodat_history_cleared') === 'true'; } catch (_) {}
+        const discovered = readJSON('mufrodat_discovered', isHistoryCleared ? [] : builtInKeys);
+        const discoveredSet = new Set(Array.isArray(discovered) ? discovered : (isHistoryCleared ? [] : builtInKeys));
+        const historyList = readJSON('mufrodat_history', []);
+        const historyTotal = (isHistoryCleared ? 0 : 6) + (Array.isArray(historyList) ? historyList.length : 0);
+        if (scannedEl) {
+          scannedEl.textContent = String(Math.max(discoveredSet.size, historyTotal));
+        }
+
+        const storedSaved = readJSON('mufrodat_saved', null);
+        const storedRemoved = readJSON('mufrodat_saved_removed', []);
+        const savedFromStorage = new Set();
+        if (Array.isArray(storedSaved)) {
+          storedSaved.forEach((entry) => {
+            if (entry && entry.key) savedFromStorage.add(entry.key);
+          });
+        }
+        const removedSet = new Set(Array.isArray(storedRemoved) ? storedRemoved.filter((k) => !savedFromStorage.has(k)) : []);
+        const savedSet = new Set(builtInKeys.filter((k) => !removedSet.has(k)));
+        savedFromStorage.forEach((k) => savedSet.add(k));
+        if (savedEl) {
+          savedEl.textContent = String(savedSet.size);
+        }
+      }
+
+      syncExitStats();
+
+      if (exitBtn && confirmCard && goodbyeCard) {
+        exitBtn.addEventListener('click', () => {
+          speakFarewell();
+          confirmCard.hidden = true;
+          goodbyeCard.hidden = false;
+        });
+      }
+    })();
+  </script>
+
+
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').catch(()=>{}))</script></body></html>

@@ -1,0 +1,751 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kuis Tebak Mufrodat — MufrodatLens</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F59E0B',
+        'success': '#0F766E',
+        'warning': '#B45309',
+        'light-primary': '#0F766E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#99F6E4',
+        'light-on-primary-container': '#064E3B',
+        'light-secondary': '#B45309',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDE68A',
+        'light-on-secondary-container': '#78350F',
+        'light-tertiary': '#5B21B6',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E0E7FF',
+        'light-on-tertiary-container': '#312E81',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#E0F4F5',
+        'light-on-background': '#0F3554',
+        'light-surface': '#E0F4F5',
+        'light-surface-dim': '#BFE7EA',
+        'light-surface-bright': '#EDF9FA',
+        'light-surface-container-lowest': '#FFFDF4',
+        'light-surface-container-low': '#FFF6DF',
+        'light-surface-container': '#D4F0F2',
+        'light-surface-container-high': '#C6E8EC',
+        'light-surface-container-highest': '#B8E0E5',
+        'light-on-surface': '#0F3554',
+        'light-surface-variant': '#FFE8B3',
+        'light-on-surface-variant': '#334E68',
+        'light-outline': '#4A6B82',
+        'light-outline-variant': '#93C5D6',
+        'light-inverse-surface': '#0F3554',
+        'light-inverse-on-surface': '#E0F4F5',
+        'light-inverse-primary': '#5EEAD4',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#9BD0CE',
+        'dark-on-primary': '#0D4847',
+        'dark-primary-container': '#255A59',
+        'dark-on-primary-container': '#B8EDEB',
+        'dark-secondary': '#FFB95F',
+        'dark-on-secondary': '#5C3800',
+        'dark-secondary-container': '#563400',
+        'dark-on-secondary-container': '#FFAF40',
+        'dark-tertiary': '#9093FF',
+        'dark-on-tertiary': '#080079',
+        'dark-tertiary-container': '#7073FF',
+        'dark-on-tertiary-container': '#000000',
+        'dark-error': '#FA746F',
+        'dark-on-error': '#490006',
+        'dark-error-container': '#871F21',
+        'dark-on-error-container': '#FF9993',
+        'dark-background': '#000F21',
+        'dark-on-background': '#D7E6FF',
+        'dark-surface': '#000F21',
+        'dark-surface-dim': '#000F21',
+        'dark-surface-bright': '#002D53',
+        'dark-surface-container-lowest': '#000000',
+        'dark-surface-container-low': '#00142A',
+        'dark-surface-container': '#001A34',
+        'dark-surface-container-high': '#00203E',
+        'dark-surface-container-highest': '#002749',
+        'dark-on-surface': '#D7E6FF',
+        'dark-surface-variant': '#002749',
+        'dark-on-surface-variant': '#8AADDC',
+        'dark-outline': '#5477A4',
+        'dark-outline-variant': '#244A73',
+        'dark-inverse-surface': '#F8F9FF',
+        'dark-inverse-on-surface': '#46566C',
+        'dark-inverse-primary': '#336766',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Amiri"', 'sans-serif'],
+        'arabic': ['"Amiri"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'arabic-display': ['36px', { lineHeight: '52px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-display-mobile': ['32px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-lg': ['24px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0F766E"><link rel="apple-touch-icon" href="../ikon/ikon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"></head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <!-- Mobile App Shell (Task Flow) -->
+  <div class="min-h-[100dvh] w-full max-w-md mx-auto bg-light-surface flex flex-col relative overflow-x-hidden" data-stitch-vh="min-h-[100dvh]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-gradient-to-r from-light-surface-container-lowest via-light-surface-bright to-light-surface-container-low border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm shadow-sm">
+      <a href="../mufrodat-tersimpan/MufrodatTersimpan.html" aria-label="Kembali ke Mufrodat Tersimpan" class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant text-light-primary shadow-sm hover:bg-light-primary-container hover:border-light-primary/40 active:scale-95 transition-all duration-state-change shrink-0">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <div class="flex flex-col items-center text-center min-w-0">
+        <h1 class="font-headline text-title-lg font-extrabold tracking-tight text-light-on-surface leading-tight truncate" data-design-text-token="title-lg">Kuis Mufrodat</h1>
+        <span dir="rtl" lang="ar" class="font-arabic text-body-md font-bold text-light-primary leading-snug">اِخْتِبَارُ الْمُفْرَدَاتِ</span>
+      </div>
+
+      <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-xl bg-light-secondary-container border border-light-secondary/30 text-light-on-secondary-container shadow-sm shrink-0" role="status" aria-live="polite">
+        <span class="material-symbols-outlined text-title-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+        <span id="score-pill" class="font-mono text-mono-sm font-bold tabular-nums" data-design-text-token="mono-sm">Skor: 0</span>
+      </div>
+    </header>
+
+    <!-- Main Quiz Content -->
+    <main class="flex-1 px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Active Quiz Panel -->
+      <div id="quiz-active" class="flex flex-col gap-gutter-lg">
+
+        <!-- Progress Header -->
+        <section aria-label="Progres Kuis" class="bg-light-surface-container-lowest rounded-lg p-gutter-md border border-light-outline-variant shadow-sm flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="inline-flex items-center gap-gutter-xs">
+              <span class="w-6 h-6 rounded-lg bg-light-primary-container text-light-on-primary-container flex items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;">quiz</span>
+              </span>
+              <span id="question-counter" class="font-headline text-title-sm font-bold text-light-on-surface tabular-nums" data-design-text-token="title-sm">Soal 1 dari 10</span>
+            </div>
+            <span id="progress-percent" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm font-bold tabular-nums" data-design-text-token="mono-sm">10%</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-light-surface-container-high p-0.5 overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10" id="progress-track">
+            <div id="progress-fill" class="h-full bg-gradient-to-r from-light-primary to-success rounded-full transition-all duration-state-change" style="width: 10%;"></div>
+          </div>
+        </section>
+
+        <!-- Question Card -->
+        <section aria-label="Kartu Soal" class="bg-light-surface-container-lowest rounded-xl p-gutter-xl border border-light-outline-variant shadow-sm flex flex-col items-center text-center gap-gutter-md">
+          <span id="question-type-badge" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">
+            Tebak Arti Kata
+          </span>
+
+          <div id="question-icon-wrap" class="w-16 h-16 rounded-lg bg-light-primary-container text-light-on-primary-container flex items-center justify-center" aria-hidden="true">
+            <span id="question-icon" class="material-symbols-outlined text-headline-lg">menu_book</span>
+          </div>
+
+          <div class="flex flex-col items-center gap-gutter-xs">
+            <p id="question-arabic" dir="rtl" lang="ar" class="font-arabic text-arabic-display-mobile text-light-on-surface leading-snug" data-design-text-token="arabic-display-mobile">كِتَابٌ</p>
+            <p id="question-latin" class="font-body text-body-md text-light-on-surface-variant italic" data-design-text-token="body-md">Kitābun</p>
+          </div>
+
+          <button id="quiz-speak-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low text-light-primary border border-light-outline-variant hover:bg-light-surface-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Dengar Pelafalan</span>
+          </button>
+
+          <h2 id="question-prompt" class="font-title text-title-md text-light-on-surface text-balance" data-design-text-token="title-md">
+            Apa arti mufrodat di atas?
+          </h2>
+        </section>
+
+        <!-- Multiple Choice Options -->
+        <section aria-label="Pilihan Jawaban" id="options-list" class="grid grid-cols-1 gap-gutter-sm">
+          <button type="button" data-option-index="0" class="quiz-option w-full text-left bg-light-surface-container-lowest rounded-md p-gutter-lg border border-light-outline-variant hover:border-light-primary flex items-center gap-gutter-md transition-colors duration-state-change">
+            <span class="option-letter w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm flex items-center justify-center shrink-0 tabular-nums" data-design-text-token="mono-sm">A</span>
+            <span class="option-text font-title text-title-sm text-light-on-surface flex-1" data-design-text-token="title-sm">Buku (1 buku)</span>
+          </button>
+
+          <button type="button" data-option-index="1" class="quiz-option w-full text-left bg-light-surface-container-lowest rounded-md p-gutter-lg border border-light-outline-variant hover:border-light-primary flex items-center gap-gutter-md transition-colors duration-state-change">
+            <span class="option-letter w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm flex items-center justify-center shrink-0 tabular-nums" data-design-text-token="mono-sm">B</span>
+            <span class="option-text font-title text-title-sm text-light-on-surface flex-1" data-design-text-token="title-sm">Pena / Pulpen</span>
+          </button>
+
+          <button type="button" data-option-index="2" class="quiz-option w-full text-left bg-light-surface-container-lowest rounded-md p-gutter-lg border border-light-outline-variant hover:border-light-primary flex items-center gap-gutter-md transition-colors duration-state-change">
+            <span class="option-letter w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm flex items-center justify-center shrink-0 tabular-nums" data-design-text-token="mono-sm">C</span>
+            <span class="option-text font-title text-title-sm text-light-on-surface flex-1" data-design-text-token="title-sm">Meja Tulis</span>
+          </button>
+
+          <button type="button" data-option-index="3" class="quiz-option w-full text-left bg-light-surface-container-lowest rounded-md p-gutter-lg border border-light-outline-variant hover:border-light-primary flex items-center gap-gutter-md transition-colors duration-state-change">
+            <span class="option-letter w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm flex items-center justify-center shrink-0 tabular-nums" data-design-text-token="mono-sm">D</span>
+            <span class="option-text font-title text-title-sm text-light-on-surface flex-1" data-design-text-token="title-sm">Tas Sekolah</span>
+          </button>
+        </section>
+
+        <!-- Answer Feedback Banner (shown after selecting an option) -->
+        <section id="feedback-banner" hidden aria-live="polite" class="rounded-lg p-gutter-lg border flex flex-col gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <span id="feedback-icon" class="material-symbols-outlined text-title-lg shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <h3 id="feedback-title" class="font-title text-title-md" data-design-text-token="title-md">Hebat! Jawabanmu benar</h3>
+              <p id="feedback-detail" class="font-body text-body-sm text-pretty" data-design-text-token="body-sm">Kitābun (كِتَابٌ) berarti Buku (1 buku).</p>
+            </div>
+          </div>
+
+          <button id="next-question-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+            <span id="next-btn-label" data-design-text-token="label-lg">Soal Berikutnya</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </section>
+
+      </div>
+
+      <!-- Final Quiz Summary (shown after completing all 6 questions) -->
+      <section id="quiz-summary" hidden aria-label="Hasil Kuis" class="bg-light-surface-container-lowest rounded-xl p-gutter-xl border border-light-outline-variant shadow-sm flex flex-col items-center text-center gap-gutter-lg">
+        <div class="w-20 h-20 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center" aria-hidden="true">
+          <span class="material-symbols-outlined text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;">emoji_events</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">Kuis Selesai!</h2>
+          <p id="summary-message" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Kamu berhasil menyelesaikan latihan dari kosakata tersimpan.
+          </p>
+        </div>
+
+        <div class="w-full grid grid-cols-2 gap-gutter-md">
+          <div class="bg-light-surface-container-low rounded-md p-gutter-lg border border-light-outline-variant flex flex-col items-center gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Jawaban Benar</span>
+            <span id="final-score" class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">0 / 6</span>
+          </div>
+          <div class="bg-light-surface-container-low rounded-md p-gutter-lg border border-light-outline-variant flex flex-col items-center gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Ketepatan</span>
+            <span id="final-accuracy" class="font-headline text-headline-md text-light-secondary tabular-nums" data-design-text-token="headline-md">0%</span>
+          </div>
+        </div>
+
+        <div class="w-full flex flex-col gap-gutter-sm">
+          <button id="restart-quiz-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">replay</span>
+            <span data-design-text-token="label-lg">Ulangi Kuis</span>
+          </button>
+
+          <a href="../mufrodat-tersimpan/MufrodatTersimpan.html" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmarks</span>
+            <span data-design-text-token="label-lg">Kembali ke Tersimpan</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>(function (global) {
+  const BG_PRIMARY = 'bg-light-primary-container text-light-on-primary-container';
+  const BG_SECONDARY = 'bg-light-secondary-container text-light-on-secondary-container';
+  const BG_TERTIARY = 'bg-light-tertiary-container text-light-on-tertiary-container';
+  const BGS = [BG_PRIMARY, BG_SECONDARY, BG_TERTIARY];
+
+  // [key, cat, name, icon, mIndo, mLat, mAr, jIndo, jLat, jAr]
+  const raw = [
+    // Di Rumah (30)
+    ['tv', 'Di Rumah', 'Televisi', 'tv', 'Televisi (1 TV)', 'Tilfāzun', 'تِلْفَازٌ', 'Banyak televisi', 'Talāfīzu', 'تَلَافِيزُ'],
+    ['fridge', 'Di Rumah', 'Kulkas', 'kitchen', 'Kulkas (1 kulkas)', 'Tsallājatun', 'ثَلَّاجَةٌ', 'Banyak kulkas', 'Tsallājātun', 'ثَلَّاجَاتٌ'],
+    ['fan', 'Di Rumah', 'Kipas angin', 'mode_fan', 'Kipas angin (1 kipas)', 'Mirwaḥatun', 'مِرْوَحَةٌ', 'Banyak kipas angin', 'Marāwiḥu', 'مَرَاوِحُ'],
+    ['pillow', 'Di Rumah', 'Bantal', 'bed', 'Bantal (1 bantal)', 'Wisādatun', 'وِسَادَةٌ', 'Banyak bantal', "Wasā'idu", 'وَسَائِدُ'],
+    ['towel', 'Di Rumah', 'Handuk', 'dry_cleaning', 'Handuk (1 handuk)', 'Minsyafatun', 'مِنْشَفَةٌ', 'Banyak handuk', 'Manāsyifu', 'مَنَاشِفُ'],
+    ['mirror', 'Di Rumah', 'Cermin', 'flip', 'Cermin (1 cermin)', "Mir'ātun", 'مِرْآةٌ', 'Banyak cermin', 'Marāyā', 'مَرَايَا'],
+    ['knife', 'Di Rumah', 'Pisau', 'restaurant', 'Pisau (1 pisau)', 'Sikkīnun', 'سِكِّينٌ', 'Banyak pisau', 'Sakākīnu', 'سَكَاكِينُ'],
+    ['fork', 'Di Rumah', 'Garpu', 'flatware', 'Garpu (1 garpu)', 'Syaukatun', 'شَوْكَةٌ', 'Banyak garpu', 'Syaukātun', 'شَوْكَاتٌ'],
+    ['glass', 'Di Rumah', 'Gelas', 'local_drink', 'Gelas (1 gelas)', "Ka'sun", 'كَأْسٌ', 'Banyak gelas', "Ku'ūsun", 'كُؤُوسٌ'],
+    ['bowl', 'Di Rumah', 'Mangkuk', 'soup_kitchen', 'Mangkuk (1 mangkuk)', 'Zubdiyyatun', 'زُبْدِيَّةٌ', 'Banyak mangkuk', 'Zabādiyyu', 'زَبَادِيُّ'],
+    ['toothbrush', 'Di Rumah', 'Sikat gigi', 'cleaning_services', 'Sikat gigi (1 sikat)', 'Fursyātu asnānin', 'فُرْشَاةُ أَسْنَانٍ', 'Banyak sikat gigi', 'Farāsyī asnānin', 'فَرَاشِي أَسْنَانٍ'],
+    ['cup', 'Di Rumah', 'Cangkir', 'local_cafe', 'Cangkir (1 cangkir)', 'Kūbun', 'كُوبٌ', 'Banyak cangkir', 'Akwābun', 'أَكْوَابٌ'],
+    ['lamp', 'Di Rumah', 'Lampu', 'lightbulb', 'Lampu (1 lampu)', 'Miṣbāḥun', 'مِصْبَاحٌ', 'Banyak lampu', 'Maṣābīḥu', 'مَصَابِيحُ'],
+    ['clock', 'Di Rumah', 'Jam dinding', 'schedule', 'Jam dinding (1 jam)', "Sā'atun", 'سَاعَةٌ', 'Banyak jam dinding', "Sā'ātun", 'سَاعَاتٌ'],
+    ['bed', 'Di Rumah', 'Tempat tidur', 'king_bed', 'Tempat tidur (1 kasur)', 'Sarīrun', 'سَرِيرٌ', 'Banyak tempat tidur', 'Asirratun', 'أَسِرَّةٌ'],
+    ['spoon', 'Di Rumah', 'Sendok', 'restaurant', 'Sendok (1 sendok)', "Mil'aqatun", 'مِلْعَقَةٌ', 'Banyak sendok', "Malā'iqu", 'مَلَاعِقُ'],
+    ['plate', 'Di Rumah', 'Piring', 'dinner_dining', 'Piring (1 piring)', 'Ṣaḥnun', 'صَحْنٌ', 'Banyak piring', 'Ṣuḥūnun', 'صُحُونٌ'],
+    ['pot', 'Di Rumah', 'Panci', 'cooking', 'Panci (1 panci)', 'Qidrun', 'قِدْرٌ', 'Banyak panci', 'Qudūrun', 'قُدُورٌ'],
+    ['pan', 'Di Rumah', 'Wajan', 'skillet', 'Wajan (1 wajan)', 'Miqlātun', 'مِقْلَاةٌ', 'Banyak wajan', 'Maqālin', 'مَقَالٍ'],
+    ['kettle', 'Di Rumah', 'Teko', 'coffee_maker', 'Teko (1 teko)', 'Ibrīqun', 'إِبْرِيقٌ', 'Banyak teko', 'Abārīqu', 'أَبَارِيقُ'],
+    ['sofa', 'Di Rumah', 'Sofa', 'weekend', 'Sofa (1 sofa)', 'Arīkatun', 'أَرِيكَةٌ', 'Banyak sofa', "Arā'iku", 'أَرَائِكُ'],
+    ['carpet', 'Di Rumah', 'Karpet', 'rug', 'Karpet (1 karpet)', 'Sajjādatun', 'سَجَّادَةٌ', 'Banyak karpet', 'Sajājīdu', 'سَجَاجِيدُ'],
+    ['curtain', 'Di Rumah', 'Tirai', 'curtains', 'Tirai (1 tirai)', 'Sitāratun', 'سِتَارَةٌ', 'Banyak tirai', "Satā'iru", 'سَتَائِرُ'],
+    ['blanket', 'Di Rumah', 'Selimut', 'bed', 'Selimut (1 selimut)', 'Liḥāfun', 'لِحَافٌ', 'Banyak selimut', 'Luḥufun', 'لُحُفٌ'],
+    ['soap', 'Di Rumah', 'Sabun', 'soap', 'Sabun (1 sabun)', 'Ṣābūnun', 'صَابُونٌ', 'Banyak sabun', 'Ṣawābīnu', 'صَوَابِينُ'],
+    ['broom', 'Di Rumah', 'Sapu', 'cleaning_services', 'Sapu (1 sapu)', 'Miknasatun', 'مِكْنَسَةٌ', 'Banyak sapu', 'Makānisu', 'مَكَانِسُ'],
+    ['bucket', 'Di Rumah', 'Ember', 'water_drop', 'Ember (1 ember)', 'Dalwun', 'دَلْوٌ', 'Banyak ember', "Dilā'un", 'دِلَاءٌ'],
+    ['iron', 'Di Rumah', 'Setrika', 'iron', 'Setrika (1 setrika)', 'Mikwātun', 'مِكْوَاةٌ', 'Banyak setrika', 'Makāwin', 'مَكَاوٍ'],
+    ['washing_machine', 'Di Rumah', 'Mesin cuci', 'local_laundry_service', 'Mesin cuci (1 mesin)', 'Ghassālatun', 'غَسَّالَةٌ', 'Banyak mesin cuci', 'Ghassālātun', 'غَسَّالَاتٌ'],
+    ['key', 'Di Rumah', 'Kunci', 'key', 'Kunci (1 kunci)', 'Miftāḥun', 'مِفْتَاحٌ', 'Banyak kunci', 'Mafātīḥu', 'مَفَاتِيحُ'],
+
+    // Di Sekolah (32)
+    ['book', 'Di Sekolah', 'Buku', 'menu_book', 'Buku (1 buku)', 'Kitābun', 'كِتَابٌ', 'Banyak buku (kumpulan buku)', 'Kutubun', 'كُتُبٌ'],
+    ['pen', 'Di Sekolah', 'Pena', 'edit', 'Pena (1 pena)', 'Qalamun', 'قَلَمٌ', 'Banyak pena (kumpulan pena)', 'Aqlāmun', 'أَقْلَامٌ'],
+    ['desk', 'Di Sekolah', 'Meja', 'table_restaurant', 'Meja (1 meja)', 'Maktabun', 'مَكْتَبٌ', 'Banyak meja', 'Makātibu', 'مَكَاتِبُ'],
+    ['chair', 'Di Sekolah', 'Kursi', 'chair', 'Kursi (1 kursi)', 'Kursiyyun', 'كُرْسِيٌّ', 'Banyak kursi', 'Karāsiyyu', 'كَرَاسِيُّ'],
+    ['board', 'Di Sekolah', 'Papan tulis', 'co_present', 'Papan tulis (1 papan)', 'Sabbūratun', 'سَبُّورَةٌ', 'Banyak papan tulis', 'Sabbūrātun', 'سَبُّورَاتٌ'],
+    ['bag', 'Di Sekolah', 'Tas sekolah', 'backpack', 'Tas sekolah (1 tas)', 'Haqībatun', 'حَقِيبَةٌ', 'Banyak tas sekolah', "Haqā'ibu", 'حَقَائِبُ'],
+    ['laptop', 'Di Sekolah', 'Laptop', 'laptop_mac', 'Laptop (1 laptop)', 'Hāsūbun', 'حَاسُوبٌ', 'Banyak laptop', 'Hawāsību', 'حَوَاسِيبُ'],
+    ['keyboard', 'Di Sekolah', 'Keyboard', 'keyboard', 'Keyboard (1 papan ketik)', 'Lauḥatu mafātīḥa', 'لَوْحَةُ مَفَاتِيحَ', 'Banyak keyboard', 'Lauḥātu mafātīḥa', 'لَوْحَاتُ مَفَاتِيحَ'],
+    ['mouse', 'Di Sekolah', 'Mouse', 'mouse', 'Mouse (1 tetikus)', "Fa'ratun", 'فَأْرَةٌ', 'Banyak mouse', "Fa'rātun", 'فَأْرَاتٌ'],
+    ['monitor', 'Di Sekolah', 'Monitor', 'monitor', 'Monitor (1 layar)', 'Syāsyatun', 'شَاشَةٌ', 'Banyak monitor', 'Syāsyātun', 'شَاشَاتٌ'],
+    ['calculator', 'Di Sekolah', 'Kalkulator', 'calculate', 'Kalkulator (1 alat)', 'Ālatun ḥāsibatun', 'آلَةٌ حَاسِبَةٌ', 'Banyak kalkulator', 'Ālātun ḥāsibatun', 'آلَاتٌ حَاسِبَةٌ'],
+    ['bookshelf', 'Di Sekolah', 'Rak buku', 'shelves', 'Rak buku (1 rak)', 'Raffu kutubin', 'رَفُّ كُتُبٍ', 'Banyak rak buku', 'Rufūfu kutubin', 'رُفُوفُ كُتُبٍ'],
+    ['cabinet', 'Di Sekolah', 'Lemari', 'door_sliding', 'Lemari (1 lemari)', 'Khizānatun', 'خِزَانَةٌ', 'Banyak lemari', "Khazā'inu", 'خَزَائِنُ'],
+    ['stapler', 'Di Sekolah', 'Stapler', 'attach_file', 'Stapler (1 stapler)', 'Dabbāsatun', 'دَبَّاسَةٌ', 'Banyak stapler', 'Dabbāsātun', 'دَبَّاسَاتٌ'],
+    ['ruler', 'Di Sekolah', 'Penggaris', 'straighten', 'Penggaris (1 penggaris)', 'Misṭaratun', 'مِسْطَرَةٌ', 'Banyak penggaris', 'Masāṭiru', 'مَسَاطِرُ'],
+    ['eraser', 'Di Sekolah', 'Penghapus', 'ink_eraser', 'Penghapus (1 penghapus)', 'Mimḥātun', 'مِمْحَاةٌ', 'Banyak penghapus', 'Mamāḥin', 'مَمَاحٍ'],
+    ['scissors', 'Di Sekolah', 'Gunting', 'content_cut', 'Gunting (1 gunting)', 'Miqaṣṣun', 'مِقَصٌّ', 'Banyak gunting', 'Maqāṣṣu', 'مَقَاصُّ'],
+    ['pencil', 'Di Sekolah', 'Pensil', 'draw', 'Pensil (1 pensil)', 'Qalamu raṣāṣin', 'قَلَمُ رَصَاصٍ', 'Banyak pensil', 'Aqlāmu raṣāṣin', 'أَقْلَامُ رَصَاصٍ'],
+    ['notebook', 'Di Sekolah', 'Buku tulis', 'book', 'Buku tulis (1 buku)', 'Daftarun', 'دَفْتَرٌ', 'Banyak buku tulis', 'Dafātiru', 'دَفَاتِرُ'],
+    ['paper', 'Di Sekolah', 'Kertas', 'description', 'Kertas (1 lembar)', 'Waraqatun', 'وَرَقَةٌ', 'Banyak kertas', 'Aurāqun', 'أَوْرَاقٌ'],
+    ['pencil_case', 'Di Sekolah', 'Kotak pensil', 'work', 'Kotak pensil (1 kotak)', 'Miqlamatun', 'مِقْلَمَةٌ', 'Banyak kotak pensil', 'Maqālimu', 'مَقَالِمُ'],
+    ['sharpener', 'Di Sekolah', 'Rautan', 'cut', 'Rautan (1 rautan)', 'Mibrātun', 'مِبْرَاةٌ', 'Banyak rautan', 'Mabārin', 'مَبَارٍ'],
+    ['glue', 'Di Sekolah', 'Lem', 'colorize', 'Lem (1 botol)', "Ghirā'un", 'غِرَاءٌ', 'Banyak lem', 'Aghriyatun', 'أَغْرِيَةٌ'],
+    ['globe', 'Di Sekolah', 'Bola dunia', 'public', 'Bola dunia (1 globe)', 'Kuratun arḍiyyatun', 'كُرَةٌ أَرْضِيَّةٌ', 'Banyak bola dunia', 'Kurātun arḍiyyatun', 'كُرَاتٌ أَرْضِيَّةٌ'],
+    ['map', 'Di Sekolah', 'Peta', 'map', 'Peta (1 peta)', 'Kharīṭatun', 'خَرِيطَةٌ', 'Banyak peta', "Kharā'iṭu", 'خَرَائِطُ'],
+    ['marker', 'Di Sekolah', 'Spidol', 'border_color', 'Spidol (1 spidol)', 'Qalamu sabbūratin', 'قَلَمُ سَبُّورَةٍ', 'Banyak spidol', 'Aqlāmu sabbūratin', 'أَقْلَامُ سَبُّورَةٍ'],
+    ['printer', 'Di Sekolah', 'Printer', 'print', 'Printer (1 printer)', "Ṭābi'atun", 'طَابِعَةٌ', 'Banyak printer', "Ṭābi'ātun", 'طَابِعَاتٌ'],
+    ['projector', 'Di Sekolah', 'Proyektor', 'videocam', 'Proyektor (1 alat)', "Jihāzu 'arḍin", 'جِهَازُ عَرْضٍ', 'Banyak proyektor', "Ajhizatu 'arḍin", 'أَجْهِزَةُ عَرْضٍ'],
+    ['microphone', 'Di Sekolah', 'Mikrofon', 'mic', 'Mikrofon (1 mikrofon)', 'Mikrafūnun', 'مِكْرَفُونٌ', 'Banyak mikrofon', 'Mikrafūnātun', 'مِكْرَفُونَاتٌ'],
+    ['speaker', 'Di Sekolah', 'Pengeras suara', 'speaker', 'Pengeras suara (1 unit)', 'Mukabbiru ṣautin', 'مُكَبِّرُ صَوْتٍ', 'Banyak pengeras suara', 'Mukabbirātu ṣautin', 'مُكَبِّرَاتُ صَوْتٍ'],
+    ['trash_bin', 'Di Sekolah', 'Tempat sampah', 'delete', 'Tempat sampah (1 tong)', 'Sallatu muhmalātin', 'سَلَّةُ مُهْمَلَاتٍ', 'Banyak tempat sampah', 'Silālu muhmalātin', 'سِلَالُ مُهْمَلَاتٍ'],
+    ['calendar', 'Di Sekolah', 'Kalender', 'calendar_month', 'Kalender (1 kalender)', 'Taqwīmun', 'تَقْوِيمٌ', 'Banyak kalender', 'Taqāwīmu', 'تَقَاوِيمُ'],
+
+    // Barang Pribadi (25)
+    ['handbag', 'Barang Pribadi', 'Tas tangan', 'shopping_bag', 'Tas tangan (1 tas)', 'Ḥaqībatu yadin', 'حَقِيبَةُ يَدٍ', 'Banyak tas tangan', "Ḥaqā'ibu yadin", 'حَقَائِبُ يَدٍ'],
+    ['sandal', 'Barang Pribadi', 'Sandal', 'footprint', 'Sandal (1 sandal)', "Na'lun", 'نَعْلٌ', 'Banyak sandal', "Ni'ālun", 'نِعَالٌ'],
+    ['socks', 'Barang Pribadi', 'Kaus kaki', 'checkroom', 'Kaus kaki (1 kaus kaki)', 'Jaurabun', 'جَوْرَبٌ', 'Banyak kaus kaki', 'Jawāribu', 'جَوَارِبُ'],
+    ['jacket', 'Barang Pribadi', 'Jaket', 'apparel', 'Jaket (1 jaket)', 'Sutratun', 'سُتْرَةٌ', 'Banyak jaket', 'Sutarun', 'سُتَرٌ'],
+    ['pants', 'Barang Pribadi', 'Celana', 'checkroom', 'Celana (1 celana)', 'Banṭalūnun', 'بَنْطَلُونٌ', 'Banyak celana', 'Banāṭīlu', 'بَنَاطِيلُ'],
+    ['umbrella', 'Barang Pribadi', 'Payung', 'umbrella', 'Payung (1 payung)', 'Miẓallatun', 'مِظَلَّةٌ', 'Banyak payung', 'Miẓallātun', 'مِظَلَّاتٌ'],
+    ['glasses', 'Barang Pribadi', 'Kacamata', 'eyeglasses', 'Kacamata (1 kacamata)', 'Naẓẓāratun', 'نَظَّارَةٌ', 'Banyak kacamata', 'Naẓẓārātun', 'نَظَّارَاتٌ'],
+    ['hat', 'Barang Pribadi', 'Topi', 'face', 'Topi (1 topi)', "Qubba'atun", 'قُبَّعَةٌ', 'Banyak topi', "Qubba'ātun", 'قُبَّعَاتٌ'],
+    ['shoes', 'Barang Pribadi', 'Sepatu', 'hiking', 'Sepatu (1 pasang)', 'Ḥidzā’un', 'حِذَاءٌ', 'Banyak sepatu', 'Aḥdziyatun', 'أَحْذِيَةٌ'],
+    ['watch', 'Barang Pribadi', 'Jam tangan', 'watch', 'Jam tangan (1 jam)', "Sā'atu yadin", 'سَاعَةُ يَدٍ', 'Banyak jam tangan', "Sā'ātu yadin", 'سَاعَاتُ يَدٍ'],
+    ['shirt', 'Barang Pribadi', 'Baju', 'apparel', 'Baju (1 baju)', 'Qamīṣun', 'قَمِيصٌ', 'Banyak baju', 'Qumṣānun', 'قُمْصَانٌ'],
+    ['belt', 'Barang Pribadi', 'Ikat pinggang', 'straighten', 'Ikat pinggang (1 sabuk)', 'Ḥizāmun', 'حِزَامٌ', 'Banyak ikat pinggang', 'Aḥzimatun', 'أَحْزِمَةٌ'],
+    ['wallet', 'Barang Pribadi', 'Dompet', 'wallet', 'Dompet (1 dompet)', 'Miḥfaẓatun', 'مِحْفَظَةٌ', 'Banyak dompet', 'Maḥāfiẓu', 'مَحَافِظُ'],
+    ['ring', 'Barang Pribadi', 'Cincin', 'diamond', 'Cincin (1 cincin)', 'Khātamun', 'خَاتَمٌ', 'Banyak cincin', 'Khawātimu', 'خَوَاتِمُ'],
+    ['comb', 'Barang Pribadi', 'Sisir', 'content_cut', 'Sisir (1 sisir)', 'Misyṭun', 'مِشْطٌ', 'Banyak sisir', 'Amsyāṭun', 'أَمْشَاطٌ'],
+    ['perfume', 'Barang Pribadi', 'Parfum', 'spa', 'Parfum (1 botol)', "'Iṭrun", 'عِطْرٌ', 'Banyak parfum', "'Uṭūrun", 'عُطُورٌ'],
+    ['phone', 'Barang Pribadi', 'Ponsel', 'smartphone', 'Ponsel (1 ponsel)', 'Hātifun', 'هَاتِفٌ', 'Banyak ponsel', 'Hawātifu', 'هَوَاتِفُ'],
+    ['headphones', 'Barang Pribadi', 'Headphone', 'headphones', 'Headphone (1 unit)', "Sammā'atun", 'سَمَّاعَةٌ', 'Banyak headphone', "Sammā'ātun", 'سَمَّاعَاتٌ'],
+    ['charger', 'Barang Pribadi', 'Pengisi daya', 'battery_charging_full', 'Pengisi daya (1 unit)', 'Syāḥinun', 'شَاحِنٌ', 'Banyak pengisi daya', 'Syawāḥinu', 'شَوَاحِنُ'],
+    ['scarf', 'Barang Pribadi', 'Syal', 'checkroom', 'Syal (1 syal)', 'Wisyāḥun', 'وِشَاحٌ', 'Banyak syal', 'Ausyiḥatun', 'أَوْشِحَةٌ'],
+    ['gloves', 'Barang Pribadi', 'Sarung tangan', 'pan_tool', 'Sarung tangan (1 pasang)', 'Quffāzun', 'قُفَّازٌ', 'Banyak sarung tangan', 'Qafāfīzu', 'قَفَافِيزُ'],
+    ['prayer_cap', 'Barang Pribadi', 'Peci', 'face', 'Peci (1 peci)', 'Qalansuwatun', 'قَلَنْسُوَةٌ', 'Banyak peci', 'Qalānisu', 'قَلَانِسُ'],
+    ['skirt', 'Barang Pribadi', 'Rok', 'checkroom', 'Rok (1 rok)', 'Tannūratun', 'تَنُّورَةٌ', 'Banyak rok', 'Tannūrātun', 'تَنُّورَاتٌ'],
+    ['tie', 'Barang Pribadi', 'Dasi', 'work', 'Dasi (1 dasi)', "Rabṭatu 'unuqin", 'رَبْطَةُ عُنُقٍ', 'Banyak dasi', "Rabṭātu 'unuqin", 'رَبْطَاتُ عُنُقٍ'],
+    ['helmet', 'Barang Pribadi', 'Helm', 'sports_motorsports', 'Helm (1 helm)', 'Khūdzatun', 'خُوذَةٌ', 'Banyak helm', 'Khūdzātun', 'خُوذَاتٌ'],
+
+    // Lainnya (25)
+    ['bicycle', 'Lainnya', 'Sepeda', 'pedal_bike', 'Sepeda (1 sepeda)', 'Darrājatun', 'دَرَّاجَةٌ', 'Banyak sepeda', 'Darrājātun', 'دَرَّاجَاتٌ'],
+    ['apple', 'Lainnya', 'Apel', 'nutrition', 'Apel (1 apel)', 'Tuffāḥatun', 'تُفَّاحَةٌ', 'Banyak apel', 'Tuffāḥun', 'تُفَّاحٌ'],
+    ['banana', 'Lainnya', 'Pisang', 'eco', 'Pisang (1 pisang)', 'Mauzatun', 'مَوْزَةٌ', 'Banyak pisang', 'Mauzun', 'مَوْزٌ'],
+    ['orange', 'Lainnya', 'Jeruk', 'nutrition', 'Jeruk (1 jeruk)', 'Burtuqālatun', 'بُرْتُقَالَةٌ', 'Banyak jeruk', 'Burtuqālun', 'بُرْتُقَالٌ'],
+    ['flower', 'Lainnya', 'Bunga', 'local_florist', 'Bunga (1 bunga)', 'Zahratun', 'زَهْرَةٌ', 'Banyak bunga', 'Azhārun', 'أَزْهَارٌ'],
+    ['tree', 'Lainnya', 'Pohon', 'park', 'Pohon (1 pohon)', 'Syajaratun', 'شَجَرَةٌ', 'Banyak pohon', 'Asyjārun', 'أَشْجَارٌ'],
+    ['bottle', 'Lainnya', 'Botol', 'water_drop', 'Botol (1 botol)', 'Qārūratun', 'قَارُورَةٌ', 'Banyak botol', 'Qawārīru', 'قَوَارِيرُ'],
+    ['ball', 'Lainnya', 'Bola', 'sports_soccer', 'Bola (1 bola)', 'Kuratun', 'كُرَةٌ', 'Banyak bola', 'Kurātun', 'كُرَاتٌ'],
+    ['car', 'Lainnya', 'Mobil', 'directions_car', 'Mobil (1 mobil)', 'Sayyāratun', 'سَيَّارَةٌ', 'Banyak mobil', 'Sayyārātun', 'سَيَّارَاتٌ'],
+    ['cat', 'Lainnya', 'Kucing', 'pets', 'Kucing (1 kucing)', 'Qiṭṭatun', 'قِطَّةٌ', 'Banyak kucing', 'Qiṭaṭun', 'قِطَطٌ'],
+    ['motorcycle', 'Lainnya', 'Sepeda motor', 'two_wheeler', 'Sepeda motor (1 motor)', 'Darrājatun nāriyyatun', 'دَرَّاجَةٌ نَارِيَّةٌ', 'Banyak sepeda motor', 'Darrājātun nāriyyatun', 'دَرَّاجَاتٌ نَارِيَّةٌ'],
+    ['bus', 'Lainnya', 'Bus', 'directions_bus', 'Bus (1 bus)', 'Ḥāfilatun', 'حَافِلَةٌ', 'Banyak bus', 'Ḥāfilātun', 'حَافِلَاتٌ'],
+    ['train', 'Lainnya', 'Kereta api', 'train', 'Kereta api (1 kereta)', 'Qiṭārun', 'قِطَارٌ', 'Banyak kereta api', 'Qiṭārātun', 'قِطَارَاتٌ'],
+    ['airplane', 'Lainnya', 'Pesawat', 'flight', 'Pesawat (1 pesawat)', "Ṭā'iratun", 'طَائِرَةٌ', 'Banyak pesawat', "Ṭā'irātun", 'طَائِرَاتٌ'],
+    ['boat', 'Lainnya', 'Perahu', 'sailing', 'Perahu (1 perahu)', 'Qāribun', 'قَارِبٌ', 'Banyak perahu', 'Qawāribu', 'قَوَارِبُ'],
+    ['bird', 'Lainnya', 'Burung', 'flutter_dash', 'Burung (1 burung)', "Ṭā'irun", 'طَائِرٌ', 'Banyak burung', 'Ṭuyūrun', 'طُيُورٌ'],
+    ['fish', 'Lainnya', 'Ikan', 'set_meal', 'Ikan (1 ikan)', 'Samakatun', 'سَمَكَةٌ', 'Banyak ikan', 'Asmākun', 'أَسْمَاكٌ'],
+    ['butterfly', 'Lainnya', 'Kupu-kupu', 'emoji_nature', 'Kupu-kupu (1 kupu-kupu)', 'Farāsyatun', 'فَرَاشَةٌ', 'Banyak kupu-kupu', 'Farāsyātun', 'فَرَاشَاتٌ'],
+    ['bread', 'Lainnya', 'Roti', 'bakery_dining', 'Roti (1 roti)', 'Khubzun', 'خُبْزٌ', 'Banyak roti', 'Akhbāzun', 'أَخْبَازٌ'],
+    ['watermelon', 'Lainnya', 'Semangka', 'nutrition', 'Semangka (1 semangka)', 'Biṭṭīkhatun', 'بِطِّيخَةٌ', 'Banyak semangka', 'Biṭṭīkhun', 'بِطِّيخٌ'],
+    ['grapes', 'Lainnya', 'Anggur', 'nutrition', 'Anggur (1 tangkai)', "'Inabun", 'عِنَبٌ', 'Banyak anggur', "A'nābun", 'أَعْنَابٌ'],
+    ['strawberry', 'Lainnya', 'Stroberi', 'nutrition', 'Stroberi (1 buah)', 'Farāwilatun', 'فَرَاوِلَةٌ', 'Banyak stroberi', 'Farāwilātun', 'فَرَاوِلَاتٌ'],
+    ['carrot', 'Lainnya', 'Wortel', 'eco', 'Wortel (1 wortel)', 'Jazaratun', 'جَزَرَةٌ', 'Banyak wortel', 'Jazarun', 'جَزَرٌ'],
+    ['tomato', 'Lainnya', 'Tomat', 'nutrition', 'Tomat (1 tomat)', 'Ṭamāṭimu', 'طَمَاطِمُ', 'Banyak tomat', 'Ṭamāṭimātun', 'طَمَاطِمَاتٌ'],
+    ['camera', 'Lainnya', 'Kamera', 'photo_camera', 'Kamera (1 kamera)', 'Ālatu taṣwīrin', 'آلَةُ تَصْوِيرٍ', 'Banyak kamera', 'Ālātu taṣwīrin', 'آلَاتُ تَصْوِيرٍ'],
+
+    // Tambahan Di Rumah (12 -> total 42)
+    ['door', 'Di Rumah', 'Pintu', 'door_front', 'Pintu (1 pintu)', 'Bābun', 'بَابٌ', 'Banyak pintu', 'Abwābun', 'أَبْوَابٌ'],
+    ['window', 'Di Rumah', 'Jendela', 'window', 'Jendela (1 jendela)', 'Nāfidzatun', 'نَافِذَةٌ', 'Banyak jendela', 'Nawāfidzu', 'نَوَافِذُ'],
+    ['stove', 'Di Rumah', 'Kompor', 'fireplace', 'Kompor (1 kompor)', 'Mauqidun', 'مَوْقِدٌ', 'Banyak kompor', 'Mawāqidu', 'مَوَاقِدُ'],
+    ['oven', 'Di Rumah', 'Oven', 'oven_gen', 'Oven (1 oven)', 'Furnun', 'فُرْنٌ', 'Banyak oven', 'Afrānun', 'أَفْرَانٌ'],
+    ['microwave', 'Di Rumah', 'Microwave', 'microwave', 'Microwave (1 unit)', 'Furnu māikrūwīf', 'فُرْنُ مَايْكْرُوِيف', 'Banyak microwave', 'Afrānu māikrūwīf', 'أَفْرَانُ مَايْكْرُوِيف'],
+    ['blender', 'Di Rumah', 'Blender', 'blender', 'Blender (1 blender)', 'Khallāṭun', 'خَلَّاطٌ', 'Banyak blender', 'Khallāṭātun', 'خَلَّاطَاتٌ'],
+    ['toaster', 'Di Rumah', 'Pemanggang roti', 'kitchen', 'Pemanggang roti (1 alat)', 'Miḥmaṣatun', 'مِحْمَصَةٌ', 'Banyak pemanggang roti', 'Maḥāmiṣu', 'مَحَامِصُ'],
+    ['sink', 'Di Rumah', 'Wastafel', 'countertops', 'Wastafel (1 wastafel)', 'Maghsalatun', 'مَغْسَلَةٌ', 'Banyak wastafel', 'Maghāsilu', 'مَغَاسِلُ'],
+    ['toilet', 'Di Rumah', 'Toilet', 'wc', 'Toilet (1 toilet)', 'Mirḥāḍun', 'مِرْحَاضٌ', 'Banyak toilet', 'Marāḥīḍu', 'مَرَاحِيضُ'],
+    ['bathtub', 'Di Rumah', 'Bak mandi', 'bathtub', 'Bak mandi (1 bak)', 'Ḥauḍu istihmāmin', 'حَوْضُ اسْتِحْمَامٍ', 'Banyak bak mandi', 'Aḥwāḍu istihmāmin', 'أَحْوَاضُ اسْتِحْمَامٍ'],
+    ['vase', 'Di Rumah', 'Vas bunga', 'yard', 'Vas bunga (1 vas)', 'Mazhariyyatun', 'مَزْهَرِيَّةٌ', 'Banyak vas bunga', 'Mazhariyyātun', 'مَزْهَرِيَّاتٌ'],
+    ['remote', 'Di Rumah', 'Remot', 'settings_remote', 'Remot (1 remot)', 'Jihāzu taḥakkumin', 'جِهَازُ تَحَكُّمٍ', 'Banyak remot', 'Ajhizatu taḥakkumin', 'أَجْهِزَةُ تَحَكُّمٍ'],
+
+    // Tambahan Di Sekolah (12 -> total 44)
+    ['compass', 'Di Sekolah', 'Jangka', 'architecture', 'Jangka (1 jangka)', 'Birjārun', 'بِرْجَارٌ', 'Banyak jangka', 'Barājīru', 'بَرَاجِيرُ'],
+    ['folder', 'Di Sekolah', 'Map', 'folder', 'Map (1 map)', 'Milaffun', 'مِلَفٌّ', 'Banyak map', 'Milaffātun', 'مِلَفَّاتٌ'],
+    ['envelope', 'Di Sekolah', 'Amplop', 'mail', 'Amplop (1 amplop)', 'Ẓarfun', 'ظَرْفٌ', 'Banyak amplop', 'Ẓurūfun', 'ظُرُوفٌ'],
+    ['tablet', 'Di Sekolah', 'Tablet', 'tablet_mac', 'Tablet (1 tablet)', 'Lauḥiyyun', 'لَوْحِيٌّ', 'Banyak tablet', 'Lauḥiyyātun', 'لَوْحِيَّاتٌ'],
+    ['flash_drive', 'Di Sekolah', 'Flashdisk', 'usb', 'Flashdisk (1 unit)', 'Dzākiratu fīsy', 'ذَاكِرَةُ فِيشٍ', 'Banyak flashdisk', 'Dzākirātu fīsy', 'ذَاكِرَاتُ فِيشٍ'],
+    ['bell', 'Di Sekolah', 'Bel sekolah', 'notifications', 'Bel sekolah (1 bel)', 'Jarasun', 'جَرَسٌ', 'Banyak bel sekolah', 'Ajrāsun', 'أَجْرَاسٌ'],
+    ['flag', 'Di Sekolah', 'Bendera', 'flag', 'Bendera (1 bendera)', "'Alamun", 'عَلَمٌ', 'Banyak bendera', "A'lāmun", 'أَعْلَامٌ'],
+    ['trophy', 'Di Sekolah', 'Piala', 'emoji_events', 'Piala (1 piala)', "Ka'su fawzin", 'كَأْسُ فَوْزٍ', 'Banyak piala', "Ku'ūsu fawzin", 'كُؤُوسُ فَوْزٍ'],
+    ['microscope', 'Di Sekolah', 'Mikroskop', 'biotech', 'Mikroskop (1 alat)', 'Mijharun', 'مِجْهَرٌ', 'Banyak mikroskop', 'Majāhiru', 'مَجَاهِرُ'],
+    ['chalk', 'Di Sekolah', 'Kapur tulis', 'edit', 'Kapur tulis (1 batang)', 'Ṭabāsyīru', 'طَبَاشِيرُ', 'Banyak kapur tulis', 'Ṭabāsyīrātun', 'طَبَاشِيرَاتٌ'],
+    ['ruler_triangle', 'Di Sekolah', 'Penggaris segitiga', 'change_history', 'Penggaris segitiga (1 buah)', 'Mutsallatsun', 'مُثَلَّثٌ', 'Banyak penggaris segitiga', 'Mutsallatsātun', 'مُثَلَّثَاتٌ'],
+    ['whiteboard', 'Di Sekolah', 'Papan putih', 'developer_board', 'Papan putih (1 papan)', 'Lauḥun abyaḍu', 'لَوْحٌ أَبْيَضُ', 'Banyak papan putih', 'Alwāḥun bīḍun', 'أَلْوَاحٌ بِيضٌ'],
+
+    // Tambahan Barang Pribadi (12 -> total 37)
+    ['suitcase', 'Barang Pribadi', 'Koper', 'luggage', 'Koper (1 koper)', 'Ḥaqībatu safarin', 'حَقِيبَةُ سَفَرٍ', 'Banyak koper', "Ḥaqā'ibu safarin", 'حَقَائِبُ سَفَرٍ'],
+    ['necklace', 'Barang Pribadi', 'Kalung', 'diamond', 'Kalung (1 kalung)', "'Iqdun", 'عِقْدٌ', 'Banyak kalung', "'Uqūdun", 'عُقُودٌ'],
+    ['bracelet', 'Barang Pribadi', 'Gelang', 'watch', 'Gelang (1 gelang)', 'Siwārun', 'سِوَارٌ', 'Banyak gelang', 'Aswiratun', 'أَسْوِرَةٌ'],
+    ['earrings', 'Barang Pribadi', 'Anting', 'diamond', 'Anting (1 pasang)', 'Qurṭun', 'قُرْطٌ', 'Banyak anting', 'Aqrāṭun', 'أَقْرَاطٌ'],
+    ['sunglasses', 'Barang Pribadi', 'Kacamata hitam', 'eyeglasses', 'Kacamata hitam (1 buah)', 'Naẓẓāratun syamsiyyatun', 'نَظَّارَةٌ شَمْسِيَّةٌ', 'Banyak kacamata hitam', 'Naẓẓārātun syamsiyyatun', 'نَظَّارَاتٌ شَمْسِيَّةٌ'],
+    ['boots', 'Barang Pribadi', 'Sepatu bot', 'hiking', 'Sepatu bot (1 pasang)', 'Jazmatun', 'جَزْمَةٌ', 'Banyak sepatu bot', 'Jazmātun', 'جَزْمَاتٌ'],
+    ['sweater', 'Barang Pribadi', 'Sweter', 'apparel', 'Sweter (1 sweter)', 'Kanzatun', 'كَنْزَةٌ', 'Banyak sweter', 'Kanzātun', 'كَنْزَاتٌ'],
+    ['dress', 'Barang Pribadi', 'Gaun', 'checkroom', 'Gaun (1 gaun)', 'Fustānun', 'فُسْتَانٌ', 'Banyak gaun', 'Fasātīnu', 'فَسَاتِينُ'],
+    ['mask', 'Barang Pribadi', 'Masker', 'masks', 'Masker (1 masker)', 'Kimāmatun', 'كِمَامَةٌ', 'Banyak masker', 'Kimāmātun', 'كِمَامَاتٌ'],
+    ['earphones', 'Barang Pribadi', 'Earphone', 'earbuds', 'Earphone (1 pasang)', "Sammā'atu udzunin", 'سَمَّاعَةُ أُذُنٍ', 'Banyak earphone', "Sammā'ātu udzunin", 'سَمَّاعَاتُ أُذُنٍ'],
+    ['flashlight', 'Barang Pribadi', 'Senter', 'flashlight_on', 'Senter (1 senter)', 'Miṣbāḥun yadawiyyun', 'مِصْبَاحٌ يَدَوِيٌّ', 'Banyak senter', 'Maṣābīḥu yadawiyyatun', 'مَصَابِيحُ يَدَوِيَّةٌ'],
+    ['toothbrush_electric', 'Barang Pribadi', 'Sikat gigi elektrik', 'cleaning_services', 'Sikat gigi elektrik (1 buah)', "Fursyātun kahrabā'iyyatun", 'فُرْشَاةٌ كَهْرَبَائِيَّةٌ', 'Banyak sikat gigi elektrik', "Farāsyī kahrabā'iyyatun", 'فَرَاشِي كَهْرَبَائِيَّةٌ'],
+
+    // Tambahan Lainnya (12 -> total 37)
+    ['truck', 'Lainnya', 'Truk', 'local_shipping', 'Truk (1 truk)', 'Syāḥinatun', 'شَاحِنَةٌ', 'Banyak truk', 'Syāḥinātun', 'شَاحِنَاتٌ'],
+    ['traffic_light', 'Lainnya', 'Lampu lalu lintas', 'traffic', 'Lampu lalu lintas (1 tiang)', 'Isyāratu murūrin', 'إِشَارَةُ مُرُورٍ', 'Banyak lampu lalu lintas', 'Isyārātu murūrin', 'إِشَارَاتُ مُرُورٍ'],
+    ['bench', 'Lainnya', 'Bangku taman', 'chair_alt', 'Bangku taman (1 bangku)', "Maq'adun", 'مَقْعَدٌ', 'Banyak bangku taman', "Maqā'idu", 'مَقَاعِدُ'],
+    ['dog', 'Lainnya', 'Anjing', 'pets', 'Anjing (1 anjing)', 'Kalbun', 'كَلْبٌ', 'Banyak anjing', 'Kilābun', 'كِلَابٌ'],
+    ['horse', 'Lainnya', 'Kuda', 'pets', 'Kuda (1 kuda)', 'Ḥiṣānun', 'حِصَانٌ', 'Banyak kuda', 'Aḥṣinatun', 'أَحْصِنَةٌ'],
+    ['cow', 'Lainnya', 'Sapi', 'pets', 'Sapi (1 sapi)', 'Baqaratun', 'بَقَرَةٌ', 'Banyak sapi', 'Baqarun', 'بَقَرٌ'],
+    ['sheep', 'Lainnya', 'Domba', 'pets', 'Domba (1 domba)', 'Kharūfun', 'خَرُوفٌ', 'Banyak domba', 'Khirāfun', 'خِرَافٌ'],
+    ['chicken', 'Lainnya', 'Ayam', 'egg', 'Ayam (1 ayam)', 'Dajājatun', 'دَجَاجَةٌ', 'Banyak ayam', 'Dajājātun', 'دَجَاجَاتٌ'],
+    ['pizza', 'Lainnya', 'Pizza', 'local_pizza', 'Pizza (1 loyang)', 'Bītzā', 'بِيتْزَا', 'Banyak pizza', 'Bītzātun', 'بِيتْزَاتٌ'],
+    ['cake', 'Lainnya', 'Kue', 'cake', 'Kue (1 kue)', "Ka'katun", 'كَعْكَةٌ', 'Banyak kue', "Ka'kātun", 'كَعْكَاتٌ'],
+    ['cheese', 'Lainnya', 'Keju', 'lunch_dining', 'Keju (1 potong)', 'Jubnun', 'جُبْنٌ', 'Banyak keju', 'Ajbānun', 'أَجْبَانٌ'],
+    ['guitar', 'Lainnya', 'Gitar', 'music_note', 'Gitar (1 gitar)', 'Qītārun', 'قِيتَارٌ', 'Banyak gitar', 'Qītārātun', 'قِيتَارَاتٌ']
+  ];
+
+  global.MUFRODAT_CATALOG = raw.map(function (row, idx) {
+    return {
+      key: row[0],
+      cat: row[1],
+      name: row[2],
+      icon: row[3],
+      bg: BGS[idx % BGS.length],
+      scannable: true,
+      mIndo: row[4],
+      mLat: row[5],
+      mAr: row[6],
+      jIndo: row[7],
+      jLat: row[8],
+      jAr: row[9]
+    };
+  });
+})(window);
+</script>
+  <script>
+    (function () {
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function readJSON(key, fallback) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function buildQuizQuestions() {
+        const catalog = Array.isArray(window.MUFRODAT_CATALOG) ? window.MUFRODAT_CATALOG : [];
+        if (catalog.length < 4) return [];
+
+        const savedItems = readJSON('mufrodat_saved', []);
+        const savedKeys = Array.isArray(savedItems) ? savedItems.map((item) => item.key) : [];
+        const savedEntries = shuffleArray(catalog.filter((c) => savedKeys.includes(c.key)));
+        const otherEntries = shuffleArray(catalog.filter((c) => !savedKeys.includes(c.key)));
+        const selected = savedEntries.concat(otherEntries).slice(0, 10);
+
+        return selected.map((entry, idx) => {
+          const isJamak = idx % 3 === 1;
+          const correctText = isJamak ? entry.jIndo : entry.mIndo;
+          const arabic = isJamak ? entry.jAr : entry.mAr;
+          const latin = isJamak ? entry.jLat : entry.mLat;
+
+          const distractors = shuffleArray(catalog.filter((c) => c.key !== entry.key))
+            .slice(0, 3)
+            .map((d) => (isJamak ? d.jIndo : d.mIndo));
+
+          const rawOptions = shuffleArray([correctText].concat(distractors));
+          const correctIndex = rawOptions.indexOf(correctText);
+
+          return {
+            type: isJamak ? 'Bentuk Banyak (Jamak)' : 'Tebak Arti Kata',
+            icon: isJamak ? 'library_books' : entry.icon,
+            iconClass: entry.bg || 'bg-light-primary-container text-light-on-primary-container',
+            arabic: arabic,
+            latin: latin,
+            prompt: isJamak ? 'Apa arti bentuk jamak di atas?' : 'Apa arti mufrodat di atas?',
+            options: rawOptions,
+            correctIndex: correctIndex,
+            explanation: latin + ' (' + arabic + ') berarti ' + correctText + '.'
+          };
+        });
+      }
+
+      let questions = buildQuizQuestions();
+      let currentIndex = 0;
+      let score = 0;
+      let answered = false;
+
+      const quizActive = document.getElementById('quiz-active');
+      const quizSummary = document.getElementById('quiz-summary');
+      const scorePill = document.getElementById('score-pill');
+      const questionCounter = document.getElementById('question-counter');
+      const progressPercent = document.getElementById('progress-percent');
+      const progressTrack = document.getElementById('progress-track');
+      const progressFill = document.getElementById('progress-fill');
+
+      const typeBadge = document.getElementById('question-type-badge');
+      const iconWrap = document.getElementById('question-icon-wrap');
+      const iconEl = document.getElementById('question-icon');
+      const arabicEl = document.getElementById('question-arabic');
+      const latinEl = document.getElementById('question-latin');
+      const promptEl = document.getElementById('question-prompt');
+      const speakBtn = document.getElementById('quiz-speak-btn');
+
+      const optionButtons = Array.from(document.querySelectorAll('.quiz-option'));
+      const feedbackBanner = document.getElementById('feedback-banner');
+      const feedbackIcon = document.getElementById('feedback-icon');
+      const feedbackTitle = document.getElementById('feedback-title');
+      const feedbackDetail = document.getElementById('feedback-detail');
+      const nextBtn = document.getElementById('next-question-btn');
+      const nextBtnLabel = document.getElementById('next-btn-label');
+
+      const finalScore = document.getElementById('final-score');
+      const finalAccuracy = document.getElementById('final-accuracy');
+      const summaryMessage = document.getElementById('summary-message');
+      const restartBtn = document.getElementById('restart-quiz-btn');
+
+      function speakArabic(text) {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = 'ar-SA';
+          utterance.rate = 0.85;
+          window.speechSynthesis.speak(utterance);
+        }
+      }
+
+      function renderQuestion() {
+        answered = false;
+        const q = questions[currentIndex];
+        const total = questions.length;
+        const pct = Math.round(((currentIndex + 1) / total) * 100);
+
+        questionCounter.textContent = 'Soal ' + (currentIndex + 1) + ' dari ' + total;
+        progressPercent.textContent = pct + '%';
+        progressTrack.setAttribute('aria-valuenow', String(pct));
+        progressFill.style.width = pct + '%';
+        scorePill.textContent = 'Skor: ' + score;
+
+        typeBadge.textContent = q.type;
+        iconWrap.className = 'w-16 h-16 rounded-lg flex items-center justify-center ' + q.iconClass;
+        iconEl.textContent = q.icon;
+        arabicEl.textContent = q.arabic;
+        latinEl.textContent = q.latin;
+        promptEl.textContent = q.prompt;
+
+        feedbackBanner.hidden = true;
+
+        optionButtons.forEach((btn, idx) => {
+          btn.disabled = false;
+          btn.className = 'quiz-option w-full text-left bg-light-surface-container-lowest rounded-md p-gutter-lg border border-light-outline-variant hover:border-light-primary flex items-center gap-gutter-md transition-colors duration-state-change';
+          const letter = btn.querySelector('.option-letter');
+          const text = btn.querySelector('.option-text');
+          letter.className = 'option-letter w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm flex items-center justify-center shrink-0 tabular-nums';
+          text.textContent = q.options[idx];
+        });
+
+        nextBtnLabel.textContent = currentIndex === total - 1 ? 'Lihat Hasil' : 'Soal Berikutnya';
+      }
+
+      function handleSelect(selectedIndex) {
+        if (answered) return;
+        answered = true;
+        const q = questions[currentIndex];
+        const isCorrect = selectedIndex === q.correctIndex;
+
+        if (isCorrect) {
+          score += 1;
+          scorePill.textContent = 'Skor: ' + score;
+        }
+
+        optionButtons.forEach((btn, idx) => {
+          btn.disabled = true;
+          const letter = btn.querySelector('.option-letter');
+          if (idx === q.correctIndex) {
+            btn.className = 'quiz-option w-full text-left bg-light-primary-container text-light-on-primary-container rounded-md p-gutter-lg border border-light-primary flex items-center gap-gutter-md transition-colors duration-state-change';
+            letter.className = 'option-letter w-8 h-8 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-sm flex items-center justify-center shrink-0 tabular-nums';
+          } else if (idx === selectedIndex && !isCorrect) {
+            btn.className = 'quiz-option w-full text-left bg-light-error-container text-light-on-error-container rounded-md p-gutter-lg border border-light-error flex items-center gap-gutter-md transition-colors duration-state-change';
+            letter.className = 'option-letter w-8 h-8 rounded-full bg-light-error text-light-on-error font-mono text-mono-sm flex items-center justify-center shrink-0 tabular-nums';
+          } else {
+            btn.className = 'quiz-option w-full text-left bg-light-surface-container-low rounded-md p-gutter-lg border border-light-outline-variant opacity-60 flex items-center gap-gutter-md transition-colors duration-state-change';
+          }
+        });
+
+        if (isCorrect) {
+          feedbackBanner.className = 'rounded-lg p-gutter-lg border border-light-primary bg-light-primary-container text-light-on-primary-container flex flex-col gap-gutter-md';
+          feedbackIcon.textContent = 'check_circle';
+          feedbackTitle.textContent = 'Hebat! Jawabanmu benar';
+        } else {
+          feedbackBanner.className = 'rounded-lg p-gutter-lg border border-light-error bg-light-error-container text-light-on-error-container flex flex-col gap-gutter-md';
+          feedbackIcon.textContent = 'info';
+          feedbackTitle.textContent = 'Hampir tepat! Yuk ingat lagi';
+        }
+        feedbackDetail.textContent = q.explanation;
+        feedbackBanner.hidden = false;
+      }
+
+      function showSummary() {
+        quizActive.hidden = true;
+        quizSummary.hidden = false;
+        const total = questions.length;
+        const acc = Math.round((score / total) * 100);
+        finalScore.textContent = score + ' / ' + total;
+        finalAccuracy.textContent = acc + '%';
+        if (score === total) {
+          summaryMessage.textContent = 'MasyaAllah, sempurna! Kamu menguasai semua mufrodat pada sesi ini.';
+        } else if (score >= Math.ceil(total * 0.7)) {
+          summaryMessage.textContent = 'Bagus sekali! Terus berlatih agar makin lancar menghafal mufrodat.';
+        } else {
+          summaryMessage.textContent = 'Semangat belajar! Coba ulangi kuis atau baca lagi kartu mufrodatmu.';
+        }
+      }
+
+      speakBtn.addEventListener('click', () => {
+        speakArabic(questions[currentIndex].arabic);
+      });
+
+      optionButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-option-index'));
+          handleSelect(idx);
+        });
+      });
+
+      nextBtn.addEventListener('click', () => {
+        if (currentIndex < questions.length - 1) {
+          currentIndex += 1;
+          renderQuestion();
+        } else {
+          showSummary();
+        }
+      });
+
+      restartBtn.addEventListener('click', () => {
+        questions = buildQuizQuestions();
+        currentIndex = 0;
+        score = 0;
+        quizSummary.hidden = true;
+        quizActive.hidden = false;
+        renderQuestion();
+      });
+
+      renderQuestion();
+    })();
+  </script>
+
+
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').catch(()=>{}))</script></body></html>

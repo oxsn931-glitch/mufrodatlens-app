@@ -1,0 +1,1097 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Mufrodat — MufrodatLens</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F59E0B',
+        'success': '#0F766E',
+        'warning': '#B45309',
+        'light-primary': '#0F766E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#99F6E4',
+        'light-on-primary-container': '#064E3B',
+        'light-secondary': '#B45309',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDE68A',
+        'light-on-secondary-container': '#78350F',
+        'light-tertiary': '#5B21B6',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E0E7FF',
+        'light-on-tertiary-container': '#312E81',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#E0F4F5',
+        'light-on-background': '#0F3554',
+        'light-surface': '#E0F4F5',
+        'light-surface-dim': '#BFE7EA',
+        'light-surface-bright': '#EDF9FA',
+        'light-surface-container-lowest': '#FFFDF4',
+        'light-surface-container-low': '#FFF6DF',
+        'light-surface-container': '#D4F0F2',
+        'light-surface-container-high': '#C6E8EC',
+        'light-surface-container-highest': '#B8E0E5',
+        'light-on-surface': '#0F3554',
+        'light-surface-variant': '#FFE8B3',
+        'light-on-surface-variant': '#334E68',
+        'light-outline': '#4A6B82',
+        'light-outline-variant': '#93C5D6',
+        'light-inverse-surface': '#0F3554',
+        'light-inverse-on-surface': '#E0F4F5',
+        'light-inverse-primary': '#5EEAD4',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#9BD0CE',
+        'dark-on-primary': '#0D4847',
+        'dark-primary-container': '#255A59',
+        'dark-on-primary-container': '#B8EDEB',
+        'dark-secondary': '#FFB95F',
+        'dark-on-secondary': '#5C3800',
+        'dark-secondary-container': '#563400',
+        'dark-on-secondary-container': '#FFAF40',
+        'dark-tertiary': '#9093FF',
+        'dark-on-tertiary': '#080079',
+        'dark-tertiary-container': '#7073FF',
+        'dark-on-tertiary-container': '#000000',
+        'dark-error': '#FA746F',
+        'dark-on-error': '#490006',
+        'dark-error-container': '#871F21',
+        'dark-on-error-container': '#FF9993',
+        'dark-background': '#000F21',
+        'dark-on-background': '#D7E6FF',
+        'dark-surface': '#000F21',
+        'dark-surface-dim': '#000F21',
+        'dark-surface-bright': '#002D53',
+        'dark-surface-container-lowest': '#000000',
+        'dark-surface-container-low': '#00142A',
+        'dark-surface-container': '#001A34',
+        'dark-surface-container-high': '#00203E',
+        'dark-surface-container-highest': '#002749',
+        'dark-on-surface': '#D7E6FF',
+        'dark-surface-variant': '#002749',
+        'dark-on-surface-variant': '#8AADDC',
+        'dark-outline': '#5477A4',
+        'dark-outline-variant': '#244A73',
+        'dark-inverse-surface': '#F8F9FF',
+        'dark-inverse-on-surface': '#46566C',
+        'dark-inverse-primary': '#336766',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Amiri"', 'sans-serif'],
+        'arabic': ['"Amiri"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'arabic-display': ['36px', { lineHeight: '52px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-display-mobile': ['32px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-lg': ['24px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script>(function (global) {
+  const BG_PRIMARY = 'bg-light-primary-container text-light-on-primary-container';
+  const BG_SECONDARY = 'bg-light-secondary-container text-light-on-secondary-container';
+  const BG_TERTIARY = 'bg-light-tertiary-container text-light-on-tertiary-container';
+  const BGS = [BG_PRIMARY, BG_SECONDARY, BG_TERTIARY];
+
+  // [key, cat, name, icon, mIndo, mLat, mAr, jIndo, jLat, jAr]
+  const raw = [
+    // Di Rumah (30)
+    ['tv', 'Di Rumah', 'Televisi', 'tv', 'Televisi (1 TV)', 'Tilfāzun', 'تِلْفَازٌ', 'Banyak televisi', 'Talāfīzu', 'تَلَافِيزُ'],
+    ['fridge', 'Di Rumah', 'Kulkas', 'kitchen', 'Kulkas (1 kulkas)', 'Tsallājatun', 'ثَلَّاجَةٌ', 'Banyak kulkas', 'Tsallājātun', 'ثَلَّاجَاتٌ'],
+    ['fan', 'Di Rumah', 'Kipas angin', 'mode_fan', 'Kipas angin (1 kipas)', 'Mirwaḥatun', 'مِرْوَحَةٌ', 'Banyak kipas angin', 'Marāwiḥu', 'مَرَاوِحُ'],
+    ['pillow', 'Di Rumah', 'Bantal', 'bed', 'Bantal (1 bantal)', 'Wisādatun', 'وِسَادَةٌ', 'Banyak bantal', "Wasā'idu", 'وَسَائِدُ'],
+    ['towel', 'Di Rumah', 'Handuk', 'dry_cleaning', 'Handuk (1 handuk)', 'Minsyafatun', 'مِنْشَفَةٌ', 'Banyak handuk', 'Manāsyifu', 'مَنَاشِفُ'],
+    ['mirror', 'Di Rumah', 'Cermin', 'flip', 'Cermin (1 cermin)', "Mir'ātun", 'مِرْآةٌ', 'Banyak cermin', 'Marāyā', 'مَرَايَا'],
+    ['knife', 'Di Rumah', 'Pisau', 'restaurant', 'Pisau (1 pisau)', 'Sikkīnun', 'سِكِّينٌ', 'Banyak pisau', 'Sakākīnu', 'سَكَاكِينُ'],
+    ['fork', 'Di Rumah', 'Garpu', 'flatware', 'Garpu (1 garpu)', 'Syaukatun', 'شَوْكَةٌ', 'Banyak garpu', 'Syaukātun', 'شَوْكَاتٌ'],
+    ['glass', 'Di Rumah', 'Gelas', 'local_drink', 'Gelas (1 gelas)', "Ka'sun", 'كَأْسٌ', 'Banyak gelas', "Ku'ūsun", 'كُؤُوسٌ'],
+    ['bowl', 'Di Rumah', 'Mangkuk', 'soup_kitchen', 'Mangkuk (1 mangkuk)', 'Zubdiyyatun', 'زُبْدِيَّةٌ', 'Banyak mangkuk', 'Zabādiyyu', 'زَبَادِيُّ'],
+    ['toothbrush', 'Di Rumah', 'Sikat gigi', 'cleaning_services', 'Sikat gigi (1 sikat)', 'Fursyātu asnānin', 'فُرْشَاةُ أَسْنَانٍ', 'Banyak sikat gigi', 'Farāsyī asnānin', 'فَرَاشِي أَسْنَانٍ'],
+    ['cup', 'Di Rumah', 'Cangkir', 'local_cafe', 'Cangkir (1 cangkir)', 'Kūbun', 'كُوبٌ', 'Banyak cangkir', 'Akwābun', 'أَكْوَابٌ'],
+    ['lamp', 'Di Rumah', 'Lampu', 'lightbulb', 'Lampu (1 lampu)', 'Miṣbāḥun', 'مِصْبَاحٌ', 'Banyak lampu', 'Maṣābīḥu', 'مَصَابِيحُ'],
+    ['clock', 'Di Rumah', 'Jam dinding', 'schedule', 'Jam dinding (1 jam)', "Sā'atun", 'سَاعَةٌ', 'Banyak jam dinding', "Sā'ātun", 'سَاعَاتٌ'],
+    ['bed', 'Di Rumah', 'Tempat tidur', 'king_bed', 'Tempat tidur (1 kasur)', 'Sarīrun', 'سَرِيرٌ', 'Banyak tempat tidur', 'Asirratun', 'أَسِرَّةٌ'],
+    ['spoon', 'Di Rumah', 'Sendok', 'restaurant', 'Sendok (1 sendok)', "Mil'aqatun", 'مِلْعَقَةٌ', 'Banyak sendok', "Malā'iqu", 'مَلَاعِقُ'],
+    ['plate', 'Di Rumah', 'Piring', 'dinner_dining', 'Piring (1 piring)', 'Ṣaḥnun', 'صَحْنٌ', 'Banyak piring', 'Ṣuḥūnun', 'صُحُونٌ'],
+    ['pot', 'Di Rumah', 'Panci', 'cooking', 'Panci (1 panci)', 'Qidrun', 'قِدْرٌ', 'Banyak panci', 'Qudūrun', 'قُدُورٌ'],
+    ['pan', 'Di Rumah', 'Wajan', 'skillet', 'Wajan (1 wajan)', 'Miqlātun', 'مِقْلَاةٌ', 'Banyak wajan', 'Maqālin', 'مَقَالٍ'],
+    ['kettle', 'Di Rumah', 'Teko', 'coffee_maker', 'Teko (1 teko)', 'Ibrīqun', 'إِبْرِيقٌ', 'Banyak teko', 'Abārīqu', 'أَبَارِيقُ'],
+    ['sofa', 'Di Rumah', 'Sofa', 'weekend', 'Sofa (1 sofa)', 'Arīkatun', 'أَرِيكَةٌ', 'Banyak sofa', "Arā'iku", 'أَرَائِكُ'],
+    ['carpet', 'Di Rumah', 'Karpet', 'rug', 'Karpet (1 karpet)', 'Sajjādatun', 'سَجَّادَةٌ', 'Banyak karpet', 'Sajājīdu', 'سَجَاجِيدُ'],
+    ['curtain', 'Di Rumah', 'Tirai', 'curtains', 'Tirai (1 tirai)', 'Sitāratun', 'سِتَارَةٌ', 'Banyak tirai', "Satā'iru", 'سَتَائِرُ'],
+    ['blanket', 'Di Rumah', 'Selimut', 'bed', 'Selimut (1 selimut)', 'Liḥāfun', 'لِحَافٌ', 'Banyak selimut', 'Luḥufun', 'لُحُفٌ'],
+    ['soap', 'Di Rumah', 'Sabun', 'soap', 'Sabun (1 sabun)', 'Ṣābūnun', 'صَابُونٌ', 'Banyak sabun', 'Ṣawābīnu', 'صَوَابِينُ'],
+    ['broom', 'Di Rumah', 'Sapu', 'cleaning_services', 'Sapu (1 sapu)', 'Miknasatun', 'مِكْنَسَةٌ', 'Banyak sapu', 'Makānisu', 'مَكَانِسُ'],
+    ['bucket', 'Di Rumah', 'Ember', 'water_drop', 'Ember (1 ember)', 'Dalwun', 'دَلْوٌ', 'Banyak ember', "Dilā'un", 'دِلَاءٌ'],
+    ['iron', 'Di Rumah', 'Setrika', 'iron', 'Setrika (1 setrika)', 'Mikwātun', 'مِكْوَاةٌ', 'Banyak setrika', 'Makāwin', 'مَكَاوٍ'],
+    ['washing_machine', 'Di Rumah', 'Mesin cuci', 'local_laundry_service', 'Mesin cuci (1 mesin)', 'Ghassālatun', 'غَسَّالَةٌ', 'Banyak mesin cuci', 'Ghassālātun', 'غَسَّالَاتٌ'],
+    ['key', 'Di Rumah', 'Kunci', 'key', 'Kunci (1 kunci)', 'Miftāḥun', 'مِفْتَاحٌ', 'Banyak kunci', 'Mafātīḥu', 'مَفَاتِيحُ'],
+
+    // Di Sekolah (32)
+    ['book', 'Di Sekolah', 'Buku', 'menu_book', 'Buku (1 buku)', 'Kitābun', 'كِتَابٌ', 'Banyak buku (kumpulan buku)', 'Kutubun', 'كُتُبٌ'],
+    ['pen', 'Di Sekolah', 'Pena', 'edit', 'Pena (1 pena)', 'Qalamun', 'قَلَمٌ', 'Banyak pena (kumpulan pena)', 'Aqlāmun', 'أَقْلَامٌ'],
+    ['desk', 'Di Sekolah', 'Meja', 'table_restaurant', 'Meja (1 meja)', 'Maktabun', 'مَكْتَبٌ', 'Banyak meja', 'Makātibu', 'مَكَاتِبُ'],
+    ['chair', 'Di Sekolah', 'Kursi', 'chair', 'Kursi (1 kursi)', 'Kursiyyun', 'كُرْسِيٌّ', 'Banyak kursi', 'Karāsiyyu', 'كَرَاسِيُّ'],
+    ['board', 'Di Sekolah', 'Papan tulis', 'co_present', 'Papan tulis (1 papan)', 'Sabbūratun', 'سَبُّورَةٌ', 'Banyak papan tulis', 'Sabbūrātun', 'سَبُّورَاتٌ'],
+    ['bag', 'Di Sekolah', 'Tas sekolah', 'backpack', 'Tas sekolah (1 tas)', 'Haqībatun', 'حَقِيبَةٌ', 'Banyak tas sekolah', "Haqā'ibu", 'حَقَائِبُ'],
+    ['laptop', 'Di Sekolah', 'Laptop', 'laptop_mac', 'Laptop (1 laptop)', 'Hāsūbun', 'حَاسُوبٌ', 'Banyak laptop', 'Hawāsību', 'حَوَاسِيبُ'],
+    ['keyboard', 'Di Sekolah', 'Keyboard', 'keyboard', 'Keyboard (1 papan ketik)', 'Lauḥatu mafātīḥa', 'لَوْحَةُ مَفَاتِيحَ', 'Banyak keyboard', 'Lauḥātu mafātīḥa', 'لَوْحَاتُ مَفَاتِيحَ'],
+    ['mouse', 'Di Sekolah', 'Mouse', 'mouse', 'Mouse (1 tetikus)', "Fa'ratun", 'فَأْرَةٌ', 'Banyak mouse', "Fa'rātun", 'فَأْرَاتٌ'],
+    ['monitor', 'Di Sekolah', 'Monitor', 'monitor', 'Monitor (1 layar)', 'Syāsyatun', 'شَاشَةٌ', 'Banyak monitor', 'Syāsyātun', 'شَاشَاتٌ'],
+    ['calculator', 'Di Sekolah', 'Kalkulator', 'calculate', 'Kalkulator (1 alat)', 'Ālatun ḥāsibatun', 'آلَةٌ حَاسِبَةٌ', 'Banyak kalkulator', 'Ālātun ḥāsibatun', 'آلَاتٌ حَاسِبَةٌ'],
+    ['bookshelf', 'Di Sekolah', 'Rak buku', 'shelves', 'Rak buku (1 rak)', 'Raffu kutubin', 'رَفُّ كُتُبٍ', 'Banyak rak buku', 'Rufūfu kutubin', 'رُفُوفُ كُتُبٍ'],
+    ['cabinet', 'Di Sekolah', 'Lemari', 'door_sliding', 'Lemari (1 lemari)', 'Khizānatun', 'خِزَانَةٌ', 'Banyak lemari', "Khazā'inu", 'خَزَائِنُ'],
+    ['stapler', 'Di Sekolah', 'Stapler', 'attach_file', 'Stapler (1 stapler)', 'Dabbāsatun', 'دَبَّاسَةٌ', 'Banyak stapler', 'Dabbāsātun', 'دَبَّاسَاتٌ'],
+    ['ruler', 'Di Sekolah', 'Penggaris', 'straighten', 'Penggaris (1 penggaris)', 'Misṭaratun', 'مِسْطَرَةٌ', 'Banyak penggaris', 'Masāṭiru', 'مَسَاطِرُ'],
+    ['eraser', 'Di Sekolah', 'Penghapus', 'ink_eraser', 'Penghapus (1 penghapus)', 'Mimḥātun', 'مِمْحَاةٌ', 'Banyak penghapus', 'Mamāḥin', 'مَمَاحٍ'],
+    ['scissors', 'Di Sekolah', 'Gunting', 'content_cut', 'Gunting (1 gunting)', 'Miqaṣṣun', 'مِقَصٌّ', 'Banyak gunting', 'Maqāṣṣu', 'مَقَاصُّ'],
+    ['pencil', 'Di Sekolah', 'Pensil', 'draw', 'Pensil (1 pensil)', 'Qalamu raṣāṣin', 'قَلَمُ رَصَاصٍ', 'Banyak pensil', 'Aqlāmu raṣāṣin', 'أَقْلَامُ رَصَاصٍ'],
+    ['notebook', 'Di Sekolah', 'Buku tulis', 'book', 'Buku tulis (1 buku)', 'Daftarun', 'دَفْتَرٌ', 'Banyak buku tulis', 'Dafātiru', 'دَفَاتِرُ'],
+    ['paper', 'Di Sekolah', 'Kertas', 'description', 'Kertas (1 lembar)', 'Waraqatun', 'وَرَقَةٌ', 'Banyak kertas', 'Aurāqun', 'أَوْرَاقٌ'],
+    ['pencil_case', 'Di Sekolah', 'Kotak pensil', 'work', 'Kotak pensil (1 kotak)', 'Miqlamatun', 'مِقْلَمَةٌ', 'Banyak kotak pensil', 'Maqālimu', 'مَقَالِمُ'],
+    ['sharpener', 'Di Sekolah', 'Rautan', 'cut', 'Rautan (1 rautan)', 'Mibrātun', 'مِبْرَاةٌ', 'Banyak rautan', 'Mabārin', 'مَبَارٍ'],
+    ['glue', 'Di Sekolah', 'Lem', 'colorize', 'Lem (1 botol)', "Ghirā'un", 'غِرَاءٌ', 'Banyak lem', 'Aghriyatun', 'أَغْرِيَةٌ'],
+    ['globe', 'Di Sekolah', 'Bola dunia', 'public', 'Bola dunia (1 globe)', 'Kuratun arḍiyyatun', 'كُرَةٌ أَرْضِيَّةٌ', 'Banyak bola dunia', 'Kurātun arḍiyyatun', 'كُرَاتٌ أَرْضِيَّةٌ'],
+    ['map', 'Di Sekolah', 'Peta', 'map', 'Peta (1 peta)', 'Kharīṭatun', 'خَرِيطَةٌ', 'Banyak peta', "Kharā'iṭu", 'خَرَائِطُ'],
+    ['marker', 'Di Sekolah', 'Spidol', 'border_color', 'Spidol (1 spidol)', 'Qalamu sabbūratin', 'قَلَمُ سَبُّورَةٍ', 'Banyak spidol', 'Aqlāmu sabbūratin', 'أَقْلَامُ سَبُّورَةٍ'],
+    ['printer', 'Di Sekolah', 'Printer', 'print', 'Printer (1 printer)', "Ṭābi'atun", 'طَابِعَةٌ', 'Banyak printer', "Ṭābi'ātun", 'طَابِعَاتٌ'],
+    ['projector', 'Di Sekolah', 'Proyektor', 'videocam', 'Proyektor (1 alat)', "Jihāzu 'arḍin", 'جِهَازُ عَرْضٍ', 'Banyak proyektor', "Ajhizatu 'arḍin", 'أَجْهِزَةُ عَرْضٍ'],
+    ['microphone', 'Di Sekolah', 'Mikrofon', 'mic', 'Mikrofon (1 mikrofon)', 'Mikrafūnun', 'مِكْرَفُونٌ', 'Banyak mikrofon', 'Mikrafūnātun', 'مِكْرَفُونَاتٌ'],
+    ['speaker', 'Di Sekolah', 'Pengeras suara', 'speaker', 'Pengeras suara (1 unit)', 'Mukabbiru ṣautin', 'مُكَبِّرُ صَوْتٍ', 'Banyak pengeras suara', 'Mukabbirātu ṣautin', 'مُكَبِّرَاتُ صَوْتٍ'],
+    ['trash_bin', 'Di Sekolah', 'Tempat sampah', 'delete', 'Tempat sampah (1 tong)', 'Sallatu muhmalātin', 'سَلَّةُ مُهْمَلَاتٍ', 'Banyak tempat sampah', 'Silālu muhmalātin', 'سِلَالُ مُهْمَلَاتٍ'],
+    ['calendar', 'Di Sekolah', 'Kalender', 'calendar_month', 'Kalender (1 kalender)', 'Taqwīmun', 'تَقْوِيمٌ', 'Banyak kalender', 'Taqāwīmu', 'تَقَاوِيمُ'],
+
+    // Barang Pribadi (25)
+    ['handbag', 'Barang Pribadi', 'Tas tangan', 'shopping_bag', 'Tas tangan (1 tas)', 'Ḥaqībatu yadin', 'حَقِيبَةُ يَدٍ', 'Banyak tas tangan', "Ḥaqā'ibu yadin", 'حَقَائِبُ يَدٍ'],
+    ['sandal', 'Barang Pribadi', 'Sandal', 'footprint', 'Sandal (1 sandal)', "Na'lun", 'نَعْلٌ', 'Banyak sandal', "Ni'ālun", 'نِعَالٌ'],
+    ['socks', 'Barang Pribadi', 'Kaus kaki', 'checkroom', 'Kaus kaki (1 kaus kaki)', 'Jaurabun', 'جَوْرَبٌ', 'Banyak kaus kaki', 'Jawāribu', 'جَوَارِبُ'],
+    ['jacket', 'Barang Pribadi', 'Jaket', 'apparel', 'Jaket (1 jaket)', 'Sutratun', 'سُتْرَةٌ', 'Banyak jaket', 'Sutarun', 'سُتَرٌ'],
+    ['pants', 'Barang Pribadi', 'Celana', 'checkroom', 'Celana (1 celana)', 'Banṭalūnun', 'بَنْطَلُونٌ', 'Banyak celana', 'Banāṭīlu', 'بَنَاطِيلُ'],
+    ['umbrella', 'Barang Pribadi', 'Payung', 'umbrella', 'Payung (1 payung)', 'Miẓallatun', 'مِظَلَّةٌ', 'Banyak payung', 'Miẓallātun', 'مِظَلَّاتٌ'],
+    ['glasses', 'Barang Pribadi', 'Kacamata', 'eyeglasses', 'Kacamata (1 kacamata)', 'Naẓẓāratun', 'نَظَّارَةٌ', 'Banyak kacamata', 'Naẓẓārātun', 'نَظَّارَاتٌ'],
+    ['hat', 'Barang Pribadi', 'Topi', 'face', 'Topi (1 topi)', "Qubba'atun", 'قُبَّعَةٌ', 'Banyak topi', "Qubba'ātun", 'قُبَّعَاتٌ'],
+    ['shoes', 'Barang Pribadi', 'Sepatu', 'hiking', 'Sepatu (1 pasang)', 'Ḥidzā’un', 'حِذَاءٌ', 'Banyak sepatu', 'Aḥdziyatun', 'أَحْذِيَةٌ'],
+    ['watch', 'Barang Pribadi', 'Jam tangan', 'watch', 'Jam tangan (1 jam)', "Sā'atu yadin", 'سَاعَةُ يَدٍ', 'Banyak jam tangan', "Sā'ātu yadin", 'سَاعَاتُ يَدٍ'],
+    ['shirt', 'Barang Pribadi', 'Baju', 'apparel', 'Baju (1 baju)', 'Qamīṣun', 'قَمِيصٌ', 'Banyak baju', 'Qumṣānun', 'قُمْصَانٌ'],
+    ['belt', 'Barang Pribadi', 'Ikat pinggang', 'straighten', 'Ikat pinggang (1 sabuk)', 'Ḥizāmun', 'حِزَامٌ', 'Banyak ikat pinggang', 'Aḥzimatun', 'أَحْزِمَةٌ'],
+    ['wallet', 'Barang Pribadi', 'Dompet', 'wallet', 'Dompet (1 dompet)', 'Miḥfaẓatun', 'مِحْفَظَةٌ', 'Banyak dompet', 'Maḥāfiẓu', 'مَحَافِظُ'],
+    ['ring', 'Barang Pribadi', 'Cincin', 'diamond', 'Cincin (1 cincin)', 'Khātamun', 'خَاتَمٌ', 'Banyak cincin', 'Khawātimu', 'خَوَاتِمُ'],
+    ['comb', 'Barang Pribadi', 'Sisir', 'content_cut', 'Sisir (1 sisir)', 'Misyṭun', 'مِشْطٌ', 'Banyak sisir', 'Amsyāṭun', 'أَمْشَاطٌ'],
+    ['perfume', 'Barang Pribadi', 'Parfum', 'spa', 'Parfum (1 botol)', "'Iṭrun", 'عِطْرٌ', 'Banyak parfum', "'Uṭūrun", 'عُطُورٌ'],
+    ['phone', 'Barang Pribadi', 'Ponsel', 'smartphone', 'Ponsel (1 ponsel)', 'Hātifun', 'هَاتِفٌ', 'Banyak ponsel', 'Hawātifu', 'هَوَاتِفُ'],
+    ['headphones', 'Barang Pribadi', 'Headphone', 'headphones', 'Headphone (1 unit)', "Sammā'atun", 'سَمَّاعَةٌ', 'Banyak headphone', "Sammā'ātun", 'سَمَّاعَاتٌ'],
+    ['charger', 'Barang Pribadi', 'Pengisi daya', 'battery_charging_full', 'Pengisi daya (1 unit)', 'Syāḥinun', 'شَاحِنٌ', 'Banyak pengisi daya', 'Syawāḥinu', 'شَوَاحِنُ'],
+    ['scarf', 'Barang Pribadi', 'Syal', 'checkroom', 'Syal (1 syal)', 'Wisyāḥun', 'وِشَاحٌ', 'Banyak syal', 'Ausyiḥatun', 'أَوْشِحَةٌ'],
+    ['gloves', 'Barang Pribadi', 'Sarung tangan', 'pan_tool', 'Sarung tangan (1 pasang)', 'Quffāzun', 'قُفَّازٌ', 'Banyak sarung tangan', 'Qafāfīzu', 'قَفَافِيزُ'],
+    ['prayer_cap', 'Barang Pribadi', 'Peci', 'face', 'Peci (1 peci)', 'Qalansuwatun', 'قَلَنْسُوَةٌ', 'Banyak peci', 'Qalānisu', 'قَلَانِسُ'],
+    ['skirt', 'Barang Pribadi', 'Rok', 'checkroom', 'Rok (1 rok)', 'Tannūratun', 'تَنُّورَةٌ', 'Banyak rok', 'Tannūrātun', 'تَنُّورَاتٌ'],
+    ['tie', 'Barang Pribadi', 'Dasi', 'work', 'Dasi (1 dasi)', "Rabṭatu 'unuqin", 'رَبْطَةُ عُنُقٍ', 'Banyak dasi', "Rabṭātu 'unuqin", 'رَبْطَاتُ عُنُقٍ'],
+    ['helmet', 'Barang Pribadi', 'Helm', 'sports_motorsports', 'Helm (1 helm)', 'Khūdzatun', 'خُوذَةٌ', 'Banyak helm', 'Khūdzātun', 'خُوذَاتٌ'],
+
+    // Lainnya (25)
+    ['bicycle', 'Lainnya', 'Sepeda', 'pedal_bike', 'Sepeda (1 sepeda)', 'Darrājatun', 'دَرَّاجَةٌ', 'Banyak sepeda', 'Darrājātun', 'دَرَّاجَاتٌ'],
+    ['apple', 'Lainnya', 'Apel', 'nutrition', 'Apel (1 apel)', 'Tuffāḥatun', 'تُفَّاحَةٌ', 'Banyak apel', 'Tuffāḥun', 'تُفَّاحٌ'],
+    ['banana', 'Lainnya', 'Pisang', 'eco', 'Pisang (1 pisang)', 'Mauzatun', 'مَوْزَةٌ', 'Banyak pisang', 'Mauzun', 'مَوْزٌ'],
+    ['orange', 'Lainnya', 'Jeruk', 'nutrition', 'Jeruk (1 jeruk)', 'Burtuqālatun', 'بُرْتُقَالَةٌ', 'Banyak jeruk', 'Burtuqālun', 'بُرْتُقَالٌ'],
+    ['flower', 'Lainnya', 'Bunga', 'local_florist', 'Bunga (1 bunga)', 'Zahratun', 'زَهْرَةٌ', 'Banyak bunga', 'Azhārun', 'أَزْهَارٌ'],
+    ['tree', 'Lainnya', 'Pohon', 'park', 'Pohon (1 pohon)', 'Syajaratun', 'شَجَرَةٌ', 'Banyak pohon', 'Asyjārun', 'أَشْجَارٌ'],
+    ['bottle', 'Lainnya', 'Botol', 'water_drop', 'Botol (1 botol)', 'Qārūratun', 'قَارُورَةٌ', 'Banyak botol', 'Qawārīru', 'قَوَارِيرُ'],
+    ['ball', 'Lainnya', 'Bola', 'sports_soccer', 'Bola (1 bola)', 'Kuratun', 'كُرَةٌ', 'Banyak bola', 'Kurātun', 'كُرَاتٌ'],
+    ['car', 'Lainnya', 'Mobil', 'directions_car', 'Mobil (1 mobil)', 'Sayyāratun', 'سَيَّارَةٌ', 'Banyak mobil', 'Sayyārātun', 'سَيَّارَاتٌ'],
+    ['cat', 'Lainnya', 'Kucing', 'pets', 'Kucing (1 kucing)', 'Qiṭṭatun', 'قِطَّةٌ', 'Banyak kucing', 'Qiṭaṭun', 'قِطَطٌ'],
+    ['motorcycle', 'Lainnya', 'Sepeda motor', 'two_wheeler', 'Sepeda motor (1 motor)', 'Darrājatun nāriyyatun', 'دَرَّاجَةٌ نَارِيَّةٌ', 'Banyak sepeda motor', 'Darrājātun nāriyyatun', 'دَرَّاجَاتٌ نَارِيَّةٌ'],
+    ['bus', 'Lainnya', 'Bus', 'directions_bus', 'Bus (1 bus)', 'Ḥāfilatun', 'حَافِلَةٌ', 'Banyak bus', 'Ḥāfilātun', 'حَافِلَاتٌ'],
+    ['train', 'Lainnya', 'Kereta api', 'train', 'Kereta api (1 kereta)', 'Qiṭārun', 'قِطَارٌ', 'Banyak kereta api', 'Qiṭārātun', 'قِطَارَاتٌ'],
+    ['airplane', 'Lainnya', 'Pesawat', 'flight', 'Pesawat (1 pesawat)', "Ṭā'iratun", 'طَائِرَةٌ', 'Banyak pesawat', "Ṭā'irātun", 'طَائِرَاتٌ'],
+    ['boat', 'Lainnya', 'Perahu', 'sailing', 'Perahu (1 perahu)', 'Qāribun', 'قَارِبٌ', 'Banyak perahu', 'Qawāribu', 'قَوَارِبُ'],
+    ['bird', 'Lainnya', 'Burung', 'flutter_dash', 'Burung (1 burung)', "Ṭā'irun", 'طَائِرٌ', 'Banyak burung', 'Ṭuyūrun', 'طُيُورٌ'],
+    ['fish', 'Lainnya', 'Ikan', 'set_meal', 'Ikan (1 ikan)', 'Samakatun', 'سَمَكَةٌ', 'Banyak ikan', 'Asmākun', 'أَسْمَاكٌ'],
+    ['butterfly', 'Lainnya', 'Kupu-kupu', 'emoji_nature', 'Kupu-kupu (1 kupu-kupu)', 'Farāsyatun', 'فَرَاشَةٌ', 'Banyak kupu-kupu', 'Farāsyātun', 'فَرَاشَاتٌ'],
+    ['bread', 'Lainnya', 'Roti', 'bakery_dining', 'Roti (1 roti)', 'Khubzun', 'خُبْزٌ', 'Banyak roti', 'Akhbāzun', 'أَخْبَازٌ'],
+    ['watermelon', 'Lainnya', 'Semangka', 'nutrition', 'Semangka (1 semangka)', 'Biṭṭīkhatun', 'بِطِّيخَةٌ', 'Banyak semangka', 'Biṭṭīkhun', 'بِطِّيخٌ'],
+    ['grapes', 'Lainnya', 'Anggur', 'nutrition', 'Anggur (1 tangkai)', "'Inabun", 'عِنَبٌ', 'Banyak anggur', "A'nābun", 'أَعْنَابٌ'],
+    ['strawberry', 'Lainnya', 'Stroberi', 'nutrition', 'Stroberi (1 buah)', 'Farāwilatun', 'فَرَاوِلَةٌ', 'Banyak stroberi', 'Farāwilātun', 'فَرَاوِلَاتٌ'],
+    ['carrot', 'Lainnya', 'Wortel', 'eco', 'Wortel (1 wortel)', 'Jazaratun', 'جَزَرَةٌ', 'Banyak wortel', 'Jazarun', 'جَزَرٌ'],
+    ['tomato', 'Lainnya', 'Tomat', 'nutrition', 'Tomat (1 tomat)', 'Ṭamāṭimu', 'طَمَاطِمُ', 'Banyak tomat', 'Ṭamāṭimātun', 'طَمَاطِمَاتٌ'],
+    ['camera', 'Lainnya', 'Kamera', 'photo_camera', 'Kamera (1 kamera)', 'Ālatu taṣwīrin', 'آلَةُ تَصْوِيرٍ', 'Banyak kamera', 'Ālātu taṣwīrin', 'آلَاتُ تَصْوِيرٍ'],
+
+    // Tambahan Di Rumah (12 -> total 42)
+    ['door', 'Di Rumah', 'Pintu', 'door_front', 'Pintu (1 pintu)', 'Bābun', 'بَابٌ', 'Banyak pintu', 'Abwābun', 'أَبْوَابٌ'],
+    ['window', 'Di Rumah', 'Jendela', 'window', 'Jendela (1 jendela)', 'Nāfidzatun', 'نَافِذَةٌ', 'Banyak jendela', 'Nawāfidzu', 'نَوَافِذُ'],
+    ['stove', 'Di Rumah', 'Kompor', 'fireplace', 'Kompor (1 kompor)', 'Mauqidun', 'مَوْقِدٌ', 'Banyak kompor', 'Mawāqidu', 'مَوَاقِدُ'],
+    ['oven', 'Di Rumah', 'Oven', 'oven_gen', 'Oven (1 oven)', 'Furnun', 'فُرْنٌ', 'Banyak oven', 'Afrānun', 'أَفْرَانٌ'],
+    ['microwave', 'Di Rumah', 'Microwave', 'microwave', 'Microwave (1 unit)', 'Furnu māikrūwīf', 'فُرْنُ مَايْكْرُوِيف', 'Banyak microwave', 'Afrānu māikrūwīf', 'أَفْرَانُ مَايْكْرُوِيف'],
+    ['blender', 'Di Rumah', 'Blender', 'blender', 'Blender (1 blender)', 'Khallāṭun', 'خَلَّاطٌ', 'Banyak blender', 'Khallāṭātun', 'خَلَّاطَاتٌ'],
+    ['toaster', 'Di Rumah', 'Pemanggang roti', 'kitchen', 'Pemanggang roti (1 alat)', 'Miḥmaṣatun', 'مِحْمَصَةٌ', 'Banyak pemanggang roti', 'Maḥāmiṣu', 'مَحَامِصُ'],
+    ['sink', 'Di Rumah', 'Wastafel', 'countertops', 'Wastafel (1 wastafel)', 'Maghsalatun', 'مَغْسَلَةٌ', 'Banyak wastafel', 'Maghāsilu', 'مَغَاسِلُ'],
+    ['toilet', 'Di Rumah', 'Toilet', 'wc', 'Toilet (1 toilet)', 'Mirḥāḍun', 'مِرْحَاضٌ', 'Banyak toilet', 'Marāḥīḍu', 'مَرَاحِيضُ'],
+    ['bathtub', 'Di Rumah', 'Bak mandi', 'bathtub', 'Bak mandi (1 bak)', 'Ḥauḍu istihmāmin', 'حَوْضُ اسْتِحْمَامٍ', 'Banyak bak mandi', 'Aḥwāḍu istihmāmin', 'أَحْوَاضُ اسْتِحْمَامٍ'],
+    ['vase', 'Di Rumah', 'Vas bunga', 'yard', 'Vas bunga (1 vas)', 'Mazhariyyatun', 'مَزْهَرِيَّةٌ', 'Banyak vas bunga', 'Mazhariyyātun', 'مَزْهَرِيَّاتٌ'],
+    ['remote', 'Di Rumah', 'Remot', 'settings_remote', 'Remot (1 remot)', 'Jihāzu taḥakkumin', 'جِهَازُ تَحَكُّمٍ', 'Banyak remot', 'Ajhizatu taḥakkumin', 'أَجْهِزَةُ تَحَكُّمٍ'],
+
+    // Tambahan Di Sekolah (12 -> total 44)
+    ['compass', 'Di Sekolah', 'Jangka', 'architecture', 'Jangka (1 jangka)', 'Birjārun', 'بِرْجَارٌ', 'Banyak jangka', 'Barājīru', 'بَرَاجِيرُ'],
+    ['folder', 'Di Sekolah', 'Map', 'folder', 'Map (1 map)', 'Milaffun', 'مِلَفٌّ', 'Banyak map', 'Milaffātun', 'مِلَفَّاتٌ'],
+    ['envelope', 'Di Sekolah', 'Amplop', 'mail', 'Amplop (1 amplop)', 'Ẓarfun', 'ظَرْفٌ', 'Banyak amplop', 'Ẓurūfun', 'ظُرُوفٌ'],
+    ['tablet', 'Di Sekolah', 'Tablet', 'tablet_mac', 'Tablet (1 tablet)', 'Lauḥiyyun', 'لَوْحِيٌّ', 'Banyak tablet', 'Lauḥiyyātun', 'لَوْحِيَّاتٌ'],
+    ['flash_drive', 'Di Sekolah', 'Flashdisk', 'usb', 'Flashdisk (1 unit)', 'Dzākiratu fīsy', 'ذَاكِرَةُ فِيشٍ', 'Banyak flashdisk', 'Dzākirātu fīsy', 'ذَاكِرَاتُ فِيشٍ'],
+    ['bell', 'Di Sekolah', 'Bel sekolah', 'notifications', 'Bel sekolah (1 bel)', 'Jarasun', 'جَرَسٌ', 'Banyak bel sekolah', 'Ajrāsun', 'أَجْرَاسٌ'],
+    ['flag', 'Di Sekolah', 'Bendera', 'flag', 'Bendera (1 bendera)', "'Alamun", 'عَلَمٌ', 'Banyak bendera', "A'lāmun", 'أَعْلَامٌ'],
+    ['trophy', 'Di Sekolah', 'Piala', 'emoji_events', 'Piala (1 piala)', "Ka'su fawzin", 'كَأْسُ فَوْزٍ', 'Banyak piala', "Ku'ūsu fawzin", 'كُؤُوسُ فَوْزٍ'],
+    ['microscope', 'Di Sekolah', 'Mikroskop', 'biotech', 'Mikroskop (1 alat)', 'Mijharun', 'مِجْهَرٌ', 'Banyak mikroskop', 'Majāhiru', 'مَجَاهِرُ'],
+    ['chalk', 'Di Sekolah', 'Kapur tulis', 'edit', 'Kapur tulis (1 batang)', 'Ṭabāsyīru', 'طَبَاشِيرُ', 'Banyak kapur tulis', 'Ṭabāsyīrātun', 'طَبَاشِيرَاتٌ'],
+    ['ruler_triangle', 'Di Sekolah', 'Penggaris segitiga', 'change_history', 'Penggaris segitiga (1 buah)', 'Mutsallatsun', 'مُثَلَّثٌ', 'Banyak penggaris segitiga', 'Mutsallatsātun', 'مُثَلَّثَاتٌ'],
+    ['whiteboard', 'Di Sekolah', 'Papan putih', 'developer_board', 'Papan putih (1 papan)', 'Lauḥun abyaḍu', 'لَوْحٌ أَبْيَضُ', 'Banyak papan putih', 'Alwāḥun bīḍun', 'أَلْوَاحٌ بِيضٌ'],
+
+    // Tambahan Barang Pribadi (12 -> total 37)
+    ['suitcase', 'Barang Pribadi', 'Koper', 'luggage', 'Koper (1 koper)', 'Ḥaqībatu safarin', 'حَقِيبَةُ سَفَرٍ', 'Banyak koper', "Ḥaqā'ibu safarin", 'حَقَائِبُ سَفَرٍ'],
+    ['necklace', 'Barang Pribadi', 'Kalung', 'diamond', 'Kalung (1 kalung)', "'Iqdun", 'عِقْدٌ', 'Banyak kalung', "'Uqūdun", 'عُقُودٌ'],
+    ['bracelet', 'Barang Pribadi', 'Gelang', 'watch', 'Gelang (1 gelang)', 'Siwārun', 'سِوَارٌ', 'Banyak gelang', 'Aswiratun', 'أَسْوِرَةٌ'],
+    ['earrings', 'Barang Pribadi', 'Anting', 'diamond', 'Anting (1 pasang)', 'Qurṭun', 'قُرْطٌ', 'Banyak anting', 'Aqrāṭun', 'أَقْرَاطٌ'],
+    ['sunglasses', 'Barang Pribadi', 'Kacamata hitam', 'eyeglasses', 'Kacamata hitam (1 buah)', 'Naẓẓāratun syamsiyyatun', 'نَظَّارَةٌ شَمْسِيَّةٌ', 'Banyak kacamata hitam', 'Naẓẓārātun syamsiyyatun', 'نَظَّارَاتٌ شَمْسِيَّةٌ'],
+    ['boots', 'Barang Pribadi', 'Sepatu bot', 'hiking', 'Sepatu bot (1 pasang)', 'Jazmatun', 'جَزْمَةٌ', 'Banyak sepatu bot', 'Jazmātun', 'جَزْمَاتٌ'],
+    ['sweater', 'Barang Pribadi', 'Sweter', 'apparel', 'Sweter (1 sweter)', 'Kanzatun', 'كَنْزَةٌ', 'Banyak sweter', 'Kanzātun', 'كَنْزَاتٌ'],
+    ['dress', 'Barang Pribadi', 'Gaun', 'checkroom', 'Gaun (1 gaun)', 'Fustānun', 'فُسْتَانٌ', 'Banyak gaun', 'Fasātīnu', 'فَسَاتِينُ'],
+    ['mask', 'Barang Pribadi', 'Masker', 'masks', 'Masker (1 masker)', 'Kimāmatun', 'كِمَامَةٌ', 'Banyak masker', 'Kimāmātun', 'كِمَامَاتٌ'],
+    ['earphones', 'Barang Pribadi', 'Earphone', 'earbuds', 'Earphone (1 pasang)', "Sammā'atu udzunin", 'سَمَّاعَةُ أُذُنٍ', 'Banyak earphone', "Sammā'ātu udzunin", 'سَمَّاعَاتُ أُذُنٍ'],
+    ['flashlight', 'Barang Pribadi', 'Senter', 'flashlight_on', 'Senter (1 senter)', 'Miṣbāḥun yadawiyyun', 'مِصْبَاحٌ يَدَوِيٌّ', 'Banyak senter', 'Maṣābīḥu yadawiyyatun', 'مَصَابِيحُ يَدَوِيَّةٌ'],
+    ['toothbrush_electric', 'Barang Pribadi', 'Sikat gigi elektrik', 'cleaning_services', 'Sikat gigi elektrik (1 buah)', "Fursyātun kahrabā'iyyatun", 'فُرْشَاةٌ كَهْرَبَائِيَّةٌ', 'Banyak sikat gigi elektrik', "Farāsyī kahrabā'iyyatun", 'فَرَاشِي كَهْرَبَائِيَّةٌ'],
+
+    // Tambahan Lainnya (12 -> total 37)
+    ['truck', 'Lainnya', 'Truk', 'local_shipping', 'Truk (1 truk)', 'Syāḥinatun', 'شَاحِنَةٌ', 'Banyak truk', 'Syāḥinātun', 'شَاحِنَاتٌ'],
+    ['traffic_light', 'Lainnya', 'Lampu lalu lintas', 'traffic', 'Lampu lalu lintas (1 tiang)', 'Isyāratu murūrin', 'إِشَارَةُ مُرُورٍ', 'Banyak lampu lalu lintas', 'Isyārātu murūrin', 'إِشَارَاتُ مُرُورٍ'],
+    ['bench', 'Lainnya', 'Bangku taman', 'chair_alt', 'Bangku taman (1 bangku)', "Maq'adun", 'مَقْعَدٌ', 'Banyak bangku taman', "Maqā'idu", 'مَقَاعِدُ'],
+    ['dog', 'Lainnya', 'Anjing', 'pets', 'Anjing (1 anjing)', 'Kalbun', 'كَلْبٌ', 'Banyak anjing', 'Kilābun', 'كِلَابٌ'],
+    ['horse', 'Lainnya', 'Kuda', 'pets', 'Kuda (1 kuda)', 'Ḥiṣānun', 'حِصَانٌ', 'Banyak kuda', 'Aḥṣinatun', 'أَحْصِنَةٌ'],
+    ['cow', 'Lainnya', 'Sapi', 'pets', 'Sapi (1 sapi)', 'Baqaratun', 'بَقَرَةٌ', 'Banyak sapi', 'Baqarun', 'بَقَرٌ'],
+    ['sheep', 'Lainnya', 'Domba', 'pets', 'Domba (1 domba)', 'Kharūfun', 'خَرُوفٌ', 'Banyak domba', 'Khirāfun', 'خِرَافٌ'],
+    ['chicken', 'Lainnya', 'Ayam', 'egg', 'Ayam (1 ayam)', 'Dajājatun', 'دَجَاجَةٌ', 'Banyak ayam', 'Dajājātun', 'دَجَاجَاتٌ'],
+    ['pizza', 'Lainnya', 'Pizza', 'local_pizza', 'Pizza (1 loyang)', 'Bītzā', 'بِيتْزَا', 'Banyak pizza', 'Bītzātun', 'بِيتْزَاتٌ'],
+    ['cake', 'Lainnya', 'Kue', 'cake', 'Kue (1 kue)', "Ka'katun", 'كَعْكَةٌ', 'Banyak kue', "Ka'kātun", 'كَعْكَاتٌ'],
+    ['cheese', 'Lainnya', 'Keju', 'lunch_dining', 'Keju (1 potong)', 'Jubnun', 'جُبْنٌ', 'Banyak keju', 'Ajbānun', 'أَجْبَانٌ'],
+    ['guitar', 'Lainnya', 'Gitar', 'music_note', 'Gitar (1 gitar)', 'Qītārun', 'قِيتَارٌ', 'Banyak gitar', 'Qītārātun', 'قِيتَارَاتٌ']
+  ];
+
+  global.MUFRODAT_CATALOG = raw.map(function (row, idx) {
+    return {
+      key: row[0],
+      cat: row[1],
+      name: row[2],
+      icon: row[3],
+      bg: BGS[idx % BGS.length],
+      scannable: true,
+      mIndo: row[4],
+      mLat: row[5],
+      mAr: row[6],
+      jIndo: row[7],
+      jLat: row[8],
+      jAr: row[9]
+    };
+  });
+})(window);
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0F766E"><link rel="apple-touch-icon" href="../ikon/ikon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"></head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <!-- Mobile App Shell -->
+  <div class="min-h-[100dvh] w-full max-w-md mx-auto bg-light-surface flex flex-col relative overflow-x-hidden" data-stitch-vh="min-h-[100dvh]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-gradient-to-r from-light-surface-container-lowest via-light-surface-bright to-light-surface-container-low border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm shadow-sm">
+      <a id="back-link" href="../kamus-mufrodat/KamusMufrodat.html" aria-label="Kembali ke Kamus Mufrodat" class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant text-light-primary shadow-sm hover:bg-light-primary-container hover:border-light-primary/40 active:scale-95 transition-all duration-state-change shrink-0">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <div class="flex flex-col items-center text-center min-w-0">
+        <h1 class="font-headline text-title-lg font-extrabold tracking-tight text-light-on-surface leading-tight truncate" data-design-text-token="title-lg">Detail Mufrodat</h1>
+        <span class="font-arabic text-body-md font-bold text-light-primary leading-snug" dir="rtl" lang="ar">تَفَاصِيلُ الْكَلِمَةِ</span>
+      </div>
+
+      <button id="bookmark-btn" type="button" aria-label="Simpan mufrodat ke favorit" class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-light-secondary-container/70 border border-light-secondary/30 text-light-on-secondary-container shadow-sm hover:bg-light-secondary-container active:scale-95 transition-all duration-state-change shrink-0">
+        <span id="bookmark-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">bookmark_border</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-lg py-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Hero Mufrodat & Pronunciation Audio Card -->
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-xl p-gutter-xl border border-light-outline-variant shadow-sm flex flex-col gap-gutter-lg">
+        <header class="flex items-center justify-center gap-gutter-sm">
+          <!-- COMPONENT: badge-status -->
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-on-surface-variant">
+            <span id="detail-category" class="font-label text-label-sm font-bold" data-design-text-token="label-sm">Kata Benda (Isim)</span>
+          </span>
+        </header>
+
+        <!-- Word Centerpiece -->
+        <div class="flex flex-col items-center text-center gap-gutter-sm py-gutter-xs">
+          <span id="main-form-label" class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Bentuk Tunggal (1 Objek)</span>
+          <p id="main-arabic-word" dir="rtl" lang="ar" class="font-arabic text-arabic-display-mobile text-light-on-surface" data-design-text-token="arabic-display-mobile">كِتَابٌ</p>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="main-indo-word" class="font-headline text-headline-md text-light-primary text-balance" data-design-text-token="headline-md">Buku (1 buku)</h2>
+            <p id="main-latin-word" class="font-body text-body-md text-light-on-surface-variant italic" data-design-text-token="body-md">Kitābun</p>
+          </div>
+        </div>
+
+        <!-- Interactive Singular (Mufrad) vs Plural (Jamak) Switcher -->
+        <div role="group" aria-label="Pilih jumlah objek: tunggal atau banyak" class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant">
+          <button id="detail-mufrad-btn" type="button" aria-pressed="true" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary shadow-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span id="detail-mufrad-label" class="font-label text-label-md" data-design-text-token="label-md">1 Buku</span>
+          </button>
+
+          <button id="detail-jamak-btn" type="button" aria-pressed="false" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">library_books</span>
+            <span id="detail-jamak-label" class="font-label text-label-md" data-design-text-token="label-md">Banyak Buku</span>
+          </button>
+        </div>
+
+        <!-- Pronunciation Audio Player -->
+        <div class="bg-light-surface-container-low rounded-md p-gutter-md border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <!-- COMPONENT: button-with-icon -->
+          <button id="main-audio-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-95 transition-colors duration-state-change ease-state-change">
+            <span id="main-audio-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">volume_up</span>
+            <span id="main-audio-label" class="font-label text-label-md" data-design-text-token="label-md">Putar Pelafalan</span>
+          </button>
+
+          <button id="speed-toggle-btn" type="button" title="Ubah kecepatan pelafalan (Normal 1.0x / Lambat 0.55x)" aria-label="Ubah kecepatan audio pelafalan" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-sm text-light-on-surface-variant" aria-hidden="true">speed</span>
+            <span id="speed-label" class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">1.0x</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Sentence Examples Section -->
+      <section aria-label="Contoh Kalimat" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Contoh Kalimat</h2>
+          <span id="examples-count-label" class="inline-flex items-center px-gutter-md py-1 rounded-full bg-light-primary-container/70 text-light-on-primary-container font-label text-label-sm border border-light-primary/20" data-design-text-token="label-sm">3 Contoh Tunggal</span>
+        </div>
+
+        <!-- Example 1 -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="example-card bg-light-surface-container-lowest rounded-md p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <span class="example-tag font-label text-label-sm text-light-primary bg-light-surface-variant px-gutter-sm py-gutter-xs rounded-full" data-design-text-token="label-sm">Di Ruang Kelas</span>
+            <button type="button" data-speak="هٰذَا كِتَابٌ جَدِيدٌ عَلَى الْمَكْتَبِ" aria-label="Putar audio contoh kalimat 1" class="example-audio-btn inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-variant transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+            </button>
+          </header>
+          <p dir="rtl" lang="ar" class="example-arabic font-arabic text-arabic-lg text-light-on-surface text-right pt-gutter-xs" data-design-text-token="arabic-lg">
+            هٰذَا كِتَابٌ جَدِيدٌ عَلَى الْمَكْتَبِ
+          </p>
+          <p class="example-latin font-body text-body-sm text-light-on-surface-variant italic" data-design-text-token="body-sm">
+            Hādzā kitābun jadīdun &#39;alal-maktabi
+          </p>
+          <p class="example-indo font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+            Ini adalah buku baru di atas meja.
+          </p>
+        </article>
+
+        <!-- Example 2 -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="example-card bg-light-surface-container-lowest rounded-md p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <span class="example-tag font-label text-label-sm text-light-primary bg-light-surface-variant px-gutter-sm py-gutter-xs rounded-full" data-design-text-token="label-sm">Aktivitas Membaca</span>
+            <button type="button" data-speak="أَقْرَأُ كِتَابَ اللُّغَةِ الْعَرَبِيَّةِ" aria-label="Putar audio contoh kalimat 2" class="example-audio-btn inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-variant transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+            </button>
+          </header>
+          <p dir="rtl" lang="ar" class="example-arabic font-arabic text-arabic-lg text-light-on-surface text-right pt-gutter-xs" data-design-text-token="arabic-lg">
+            أَقْرَأُ كِتَابَ اللُّغَةِ الْعَرَبِيَّةِ
+          </p>
+          <p class="example-latin font-body text-body-sm text-light-on-surface-variant italic" data-design-text-token="body-sm">
+            Aqra&#39;u kitābal-lughatil-&#39;arabiyyati
+          </p>
+          <p class="example-indo font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+            Saya membaca buku bahasa Arab.
+          </p>
+        </article>
+
+        <!-- Example 3 -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="example-card bg-light-surface-container-lowest rounded-md p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <span class="example-tag font-label text-label-sm text-light-primary bg-light-surface-variant px-gutter-sm py-gutter-xs rounded-full" data-design-text-token="label-sm">Di Perpustakaan</span>
+            <button type="button" data-speak="اِشْتَرَيْتُ كِتَابًا مُفِيدًا" aria-label="Putar audio contoh kalimat 3" class="example-audio-btn inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-variant transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+            </button>
+          </header>
+          <p dir="rtl" lang="ar" class="example-arabic font-arabic text-arabic-lg text-light-on-surface text-right pt-gutter-xs" data-design-text-token="arabic-lg">
+            اِشْتَرَيْتُ كِتَابًا مُفِيدًا
+          </p>
+          <p class="example-latin font-body text-body-sm text-light-on-surface-variant italic" data-design-text-token="body-sm">
+            Isytaraitu kitāban mufīdan
+          </p>
+          <p class="example-indo font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+            Saya membeli sebuah buku yang bermanfaat.
+          </p>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Persistent Bottom Navigation Bar (Shell Parity) -->
+    <nav aria-label="Navigasi Utama" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-30 bg-gradient-to-t from-light-surface-container-lowest via-light-surface-bright to-light-surface-container-low/95 backdrop-blur-md border-t border-light-outline-variant rounded-t-xl shadow-lg px-gutter-md py-gutter-sm">
+      <ul class="grid grid-cols-4 items-center gap-gutter-xs">
+        <li>
+          <a href="../scan-kamera-utama/ScanKameraUtama.html" class="group flex flex-col items-center gap-1 py-gutter-xs">
+            <span class="inline-flex items-center justify-center w-12 h-8 rounded-full bg-light-surface-container/70 text-light-on-surface-variant group-hover:bg-light-primary-container group-hover:text-light-on-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">center_focus_strong</span>
+            </span>
+            <span class="font-label text-label-sm text-light-on-surface-variant group-hover:text-light-on-surface transition-colors duration-state-change" data-design-text-token="label-sm">Scan</span>
+          </a>
+        </li>
+        <li>
+          <a href="../kamus-mufrodat/KamusMufrodat.html" aria-current="page" class="group flex flex-col items-center gap-1 py-gutter-xs">
+            <span class="inline-flex items-center justify-center w-12 h-8 rounded-full bg-light-primary text-light-on-primary shadow-sm transition-transform duration-state-change group-active:scale-95">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">menu_book</span>
+            </span>
+            <span class="font-label text-label-sm font-bold text-light-primary" data-design-text-token="label-sm">Kamus</span>
+          </a>
+        </li>
+        <li>
+          <a href="../riwayat-scan/RiwayatScan.html" class="group flex flex-col items-center gap-1 py-gutter-xs">
+            <span class="inline-flex items-center justify-center w-12 h-8 rounded-full bg-light-surface-container/70 text-light-on-surface-variant group-hover:bg-light-tertiary-container group-hover:text-light-on-tertiary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">history</span>
+            </span>
+            <span class="font-label text-label-sm text-light-on-surface-variant group-hover:text-light-on-surface transition-colors duration-state-change" data-design-text-token="label-sm">Riwayat</span>
+          </a>
+        </li>
+        <li>
+          <a href="../mufrodat-tersimpan/MufrodatTersimpan.html" class="group flex flex-col items-center gap-1 py-gutter-xs">
+            <span class="inline-flex items-center justify-center w-12 h-8 rounded-full bg-light-surface-container/70 text-light-on-surface-variant group-hover:bg-light-secondary-container group-hover:text-light-on-secondary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bookmarks</span>
+            </span>
+            <span class="font-label text-label-sm text-light-on-surface-variant group-hover:text-light-on-surface transition-colors duration-state-change" data-design-text-token="label-sm">Tersimpan</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const vocabCatalog = {
+        book: {
+          category: 'Kata Benda (Isim)',
+          filterCategory: 'Ruang Kelas',
+          shortName: 'Buku',
+          icon: 'menu_book',
+          iconBg: 'bg-light-primary-container text-light-on-primary-container',
+          mufradLabel: '1 Buku',
+          jamakLabel: 'Banyak Buku',
+          mufrad: {
+            label: 'Bentuk Tunggal (1 Objek)',
+            arabic: 'كِتَابٌ',
+            indo: 'Buku (1 buku)',
+            latin: 'Kitābun'
+          },
+          jamak: {
+            label: 'Bentuk Jamak (Banyak Objek)',
+            arabic: 'كُتُبٌ',
+            indo: 'Banyak buku (kumpulan buku)',
+            latin: 'Kutubun'
+          },
+          mufradExamples: [
+            { tag: 'Di Ruang Kelas', arabic: 'هٰذَا كِتَابٌ جَدِيدٌ عَلَى الْمَكْتَبِ', latin: "Hādzā kitābun jadīdun 'alal-maktabi", indo: 'Ini adalah buku baru di atas meja.' },
+            { tag: 'Aktivitas Membaca', arabic: 'أَقْرَأُ كِتَابَ اللُّغَةِ الْعَرَبِيَّةِ', latin: "Aqra'u kitābal-lughatil-'arabiyyati", indo: 'Saya membaca buku bahasa Arab.' },
+            { tag: 'Di Perpustakaan', arabic: 'اِشْتَرَيْتُ كِتَابًا مُفِيدًا', latin: 'Isytaraitu kitāban mufīdan', indo: 'Saya membeli sebuah buku yang bermanfaat.' }
+          ],
+          jamakExamples: [
+            { tag: 'Di Dalam Tas', arabic: 'فِي الْحَقِيبَةِ ثَلَاثَةُ كُتُبٍ', latin: 'Fil-ḥaqībati tsalātsatu kutubin', indo: 'Di dalam tas terdapat tiga buah buku.' },
+            { tag: 'Di Perpustakaan', arabic: 'فِي الْمَكْتَبَةِ كُتُبٌ كَثِيرَةٌ', latin: 'Fil-maktabati kutubun katsīratun', indo: 'Di perpustakaan terdapat banyak buku.' },
+            { tag: 'Merapikan Rak', arabic: 'رَتَّبْتُ الْكُتُبَ عَلَى الرَّفِّ', latin: 'Rattabtul-kutuba ‘alar-raffi', indo: 'Saya merapikan buku-buku di atas rak.' }
+          ]
+        },
+        pen: {
+          category: 'Alat Tulis (Isim)',
+          filterCategory: 'Alat Tulis',
+          shortName: 'Pena / Pulpen',
+          icon: 'edit',
+          iconBg: 'bg-light-secondary-container text-light-on-secondary-container',
+          mufradLabel: '1 Pena',
+          jamakLabel: 'Banyak Pena',
+          mufrad: {
+            label: 'Bentuk Tunggal (1 Objek)',
+            arabic: 'قَلَمٌ',
+            indo: 'Pena (1 pena)',
+            latin: 'Qalamun'
+          },
+          jamak: {
+            label: 'Bentuk Jamak (Banyak Objek)',
+            arabic: 'أَقْلَامٌ',
+            indo: 'Banyak pena (kumpulan pena)',
+            latin: 'Aqlāmun'
+          },
+          mufradExamples: [
+            { tag: 'Di Ruang Kelas', arabic: 'أَكْتُبُ الدَّرْسَ بِالْقَلَمِ', latin: 'Aktubud-darsa bil-qalami', indo: 'Saya menulis pelajaran dengan pena.' },
+            { tag: 'Milik Teman', arabic: 'هٰذَا قَلَمٌ أَزْرَقُ جَمِيلٌ', latin: 'Hādzā qalamun azraqu jamīlun', indo: 'Ini adalah pena biru yang bagus.' },
+            { tag: 'Di Atas Meja', arabic: 'وَضَعْتُ الْقَلَمَ عَلَى الدَّفْتَرِ', latin: "Waḍa'tul-qalama 'alad-daftari", indo: 'Saya meletakkan pena di atas buku tulis.' }
+          ],
+          jamakExamples: [
+            { tag: 'Koleksi Warna', arabic: 'عِنْدِي أَقْلَامٌ مُلَوَّنَةٌ', latin: "'Indī aqlāmun mulawwanatun", indo: 'Saya memiliki banyak pena warna-warni.' },
+            { tag: 'Di Kotak Pensil', arabic: 'فِي الْمِقْلَمَةِ أَرْبَعَةُ أَقْلَامٍ', latin: "Fil-miqlamati arba'atu aqlāmin", indo: 'Di dalam kotak pensil ada empat buah pena.' },
+            { tag: 'Di Toko Alat Tulis', arabic: 'اِشْتَرَى أَبِي أَقْلَامًا جَدِيدَةً', latin: 'Isytarā abī aqlāman jadīdatan', indo: 'Ayah membeli banyak pena baru.' }
+          ]
+        },
+        desk: {
+          category: 'Ruang Kelas (Isim)',
+          filterCategory: 'Ruang Kelas',
+          shortName: 'Meja',
+          icon: 'table_restaurant',
+          iconBg: 'bg-light-tertiary-container text-light-on-tertiary-container',
+          mufradLabel: '1 Meja',
+          jamakLabel: 'Banyak Meja',
+          mufrad: {
+            label: 'Bentuk Tunggal (1 Objek)',
+            arabic: 'مَكْتَبٌ',
+            indo: 'Meja (1 meja)',
+            latin: 'Maktabun'
+          },
+          jamak: {
+            label: 'Bentuk Jamak (Banyak Objek)',
+            arabic: 'مَكَاتِبُ',
+            indo: 'Banyak meja',
+            latin: 'Makātibu'
+          },
+          mufradExamples: [
+            { tag: 'Di Ruang Kelas', arabic: 'الْكِتَابُ عَلَى الْمَكْتَبِ', latin: 'Al-kitābu ‘alal-maktabi', indo: 'Buku itu ada di atas meja.' },
+            { tag: 'Kebersihan', arabic: 'مَكْتَبُ التِّلْمِيذِ نَظِيفٌ', latin: 'Maktabut-tilmīdzi naẓīfun', indo: 'Meja murid itu bersih.' },
+            { tag: 'Belajar di Rumah', arabic: 'أُذَاكِرُ الدُّرُوسَ عَلَى الْمَكْتَبِ', latin: "Udzākirud-durūsa 'alal-maktabi", indo: 'Saya mengulang pelajaran di atas meja.' }
+          ],
+          jamakExamples: [
+            { tag: 'Di Ruang Kelas', arabic: 'فِي الْفَصْلِ مَكَاتِبُ كَثِيرَةٌ', latin: 'Fil-faṣli makātibu katsīratun', indo: 'Di dalam kelas ada banyak meja.' },
+            { tag: 'Kerja Bakti', arabic: 'نَظَّفَ الطُّلَّابُ الْمَكَاتِبَ', latin: 'Naẓẓafaṭ-ṭullābul-makātiba', indo: 'Para siswa membersihkan meja-meja.' },
+            { tag: 'Susunan Rapi', arabic: 'هٰذِهِ مَكَاتِبُ جَدِيدَةٌ لِلْمَدْرَسَةِ', latin: 'Hādzihi makātibu jadīdatun lil-madrasati', indo: 'Ini adalah meja-meja baru untuk sekolah.' }
+          ]
+        },
+        chair: {
+          category: 'Ruang Kelas (Isim)',
+          filterCategory: 'Ruang Kelas',
+          shortName: 'Kursi',
+          icon: 'chair',
+          iconBg: 'bg-light-primary-container text-light-on-primary-container',
+          mufradLabel: '1 Kursi',
+          jamakLabel: 'Banyak Kursi',
+          mufrad: {
+            label: 'Bentuk Tunggal (1 Objek)',
+            arabic: 'كُرْسِيٌّ',
+            indo: 'Kursi (1 kursi)',
+            latin: 'Kursiyyun'
+          },
+          jamak: {
+            label: 'Bentuk Jamak (Banyak Objek)',
+            arabic: 'كَرَاسِيُّ',
+            indo: 'Banyak kursi',
+            latin: 'Karāsiyyu'
+          },
+          mufradExamples: [
+            { tag: 'Aktivitas Belajar', arabic: 'أَجْلِسُ عَلَى الْكُرْسِيِّ', latin: "Ajlisu 'alal-kursiyyi", indo: 'Saya duduk di atas kursi.' },
+            { tag: 'Di Ruang Kelas', arabic: 'الْكُرْسِيُّ بِجَانِبِ الْمَكْتَبِ', latin: 'Al-kursiyyu bijānibil-maktabi', indo: 'Kursi itu berada di samping meja.' },
+            { tag: 'Bahan Kursi', arabic: 'هٰذَا كُرْسِيٌّ مِنْ خَشَبٍ', latin: 'Hādzā kursiyyun min khasyabin', indo: 'Ini adalah sebuah kursi dari kayu.' }
+          ],
+          jamakExamples: [
+            { tag: 'Kerapian Kelas', arabic: 'رَتَّبَ الطُّلَّابُ الْكَرَاسِيَّ', latin: 'Rattabaṭ-ṭullābul-karāsiyya', indo: 'Para siswa merapikan kursi-kursi.' },
+            { tag: 'Di Aula Sekolah', arabic: 'فِي الْقَاعَةِ كَرَاسِيُّ كَثِيرَةٌ', latin: "Fil-qā'ati karāsiyyu katsīratun", indo: 'Di dalam aula ada banyak kursi.' },
+            { tag: 'Persiapan Acara', arabic: 'نَقَلْنَا الْكَرَاسِيَّ إِلَى السَّاحَةِ', latin: 'Naqalnal-karāsiyya ilas-sāḥati', indo: 'Kami memindahkan kursi-kursi ke halaman.' }
+          ]
+        },
+        board: {
+          category: 'Ruang Kelas (Isim)',
+          filterCategory: 'Ruang Kelas',
+          shortName: 'Papan tulis',
+          icon: 'co_present',
+          iconBg: 'bg-light-secondary-container text-light-on-secondary-container',
+          mufradLabel: '1 Papan',
+          jamakLabel: 'Banyak Papan',
+          mufrad: {
+            label: 'Bentuk Tunggal (1 Objek)',
+            arabic: 'سَبُّورَةٌ',
+            indo: 'Papan tulis (1 papan)',
+            latin: 'Sabbūratun'
+          },
+          jamak: {
+            label: 'Bentuk Jamak (Banyak Objek)',
+            arabic: 'سَبُّورَاتٌ',
+            indo: 'Banyak papan tulis',
+            latin: 'Sabbūrātun'
+          },
+          mufradExamples: [
+            { tag: 'Di Ruang Kelas', arabic: 'كَتَبَ الْمُعَلِّمُ عَلَى السَّبُّورَةِ', latin: "Katabal-mu'allimu 'alas-sabbūrati", indo: 'Guru menulis di atas papan tulis.' },
+            { tag: 'Posisi Kelas', arabic: 'السَّبُّورَةُ أَمَامَ الْفَصْلِ', latin: 'As-sabbūratu amāmal-faṣli', indo: 'Papan tulis berada di depan kelas.' },
+            { tag: 'Membersihkan', arabic: 'مَسَحْتُ السَّبُّورَةَ بِالْمِمْحَاةِ', latin: 'Masaḥtus-sabbūrata bil-mimḥāti', indo: 'Saya menghapus papan tulis dengan penghapus.' }
+          ],
+          jamakExamples: [
+            { tag: 'Fasilitas Sekolah', arabic: 'فِي الْمَدْرَسَةِ سَبُّورَاتٌ جَدِيدَةٌ', latin: 'Fil-madrasati sabbūrātun jadīdatun', indo: 'Di sekolah ada banyak papan tulis baru.' },
+            { tag: 'Di Setiap Kelas', arabic: 'نَظَّفْنَا السَّبُّورَاتِ بَعْدَ الدَّرْسِ', latin: "Naẓẓafnas-sabbūrāti ba'dad-darsi", indo: 'Kami membersihkan papan-papan tulis setelah pelajaran.' },
+            { tag: 'Perlengkapan', arabic: 'اِشْتَرَتِ الْمَدْرَسَةُ سَبُّورَاتٍ بَيْضَاءَ', latin: 'Isytaratil-madrasatu sabbūrātin baiḍā’a', indo: 'Sekolah membeli banyak papan tulis putih.' }
+          ]
+        },
+        cup: {
+          category: 'Rumah (Isim)',
+          filterCategory: 'Rumah',
+          shortName: 'Cangkir',
+          icon: 'local_cafe',
+          iconBg: 'bg-light-tertiary-container text-light-on-tertiary-container',
+          mufradLabel: '1 Cangkir',
+          jamakLabel: 'Banyak Cangkir',
+          mufrad: {
+            label: 'Bentuk Tunggal (1 Objek)',
+            arabic: 'كُوبٌ',
+            indo: 'Cangkir (1 cangkir)',
+            latin: 'Kūbun'
+          },
+          jamak: {
+            label: 'Bentuk Jamak (Banyak Objek)',
+            arabic: 'أَكْوَابٌ',
+            indo: 'Banyak cangkir',
+            latin: 'Akwābun'
+          },
+          mufradExamples: [
+            { tag: 'Di Rumah', arabic: 'هٰذَا كُوبُ الْمَاءِ', latin: 'Hādzā kūbul-mā’i', indo: 'Ini adalah cangkir air.' },
+            { tag: 'Sarapan', arabic: 'أَشْرَبُ الْحَلِيبَ فِي الْكُوبِ', latin: 'Asyrabul-ḥalība fil-kūbi', indo: 'Saya minum susu di dalam cangkir.' },
+            { tag: 'Di Dapur', arabic: 'غَسَلْتُ الْكُوبَ بَعْدَ الشُّرْبِ', latin: 'Ghasaltul-kūba ba‘dasy-syurbi', indo: 'Saya mencuci cangkir setelah minum.' }
+          ],
+          jamakExamples: [
+            { tag: 'Di Meja Makan', arabic: 'عَلَى الطَّاوِلَةِ أَكْوَابٌ نَظِيفَةٌ', latin: "'Alaṭ-ṭāwilati akwābun naẓīfatun", indo: 'Di atas meja ada cangkir-cangkir yang bersih.' },
+            { tag: 'Menjamu Tamu', arabic: 'قَدَّمَتْ أُمِّي أَكْوَابَ الشَّايِ', latin: 'Qaddamat ummī akwābasy-syāyi', indo: 'Ibu menyajikan banyak cangkir teh.' },
+            { tag: 'Di Rak Dapur', arabic: 'فِي الْخِزَانَةِ أَكْوَابٌ زُجَاجِيَّةٌ', latin: 'Fil-khizānati akwābun zujājiyyatun', indo: 'Di dalam lemari ada cangkir-cangkir kaca.' }
+          ]
+        },
+        bag: {
+          category: 'Alat Tulis (Isim)',
+          filterCategory: 'Alat Tulis',
+          shortName: 'Tas sekolah',
+          icon: 'backpack',
+          iconBg: 'bg-light-secondary-container text-light-on-secondary-container',
+          mufradLabel: '1 Tas',
+          jamakLabel: 'Banyak Tas',
+          mufrad: {
+            label: 'Bentuk Tunggal (1 Objek)',
+            arabic: 'حَقِيبَةٌ',
+            indo: 'Tas sekolah (1 tas)',
+            latin: 'Haqībatun'
+          },
+          jamak: {
+            label: 'Bentuk Jamak (Banyak Objek)',
+            arabic: 'حَقَائِبُ',
+            indo: 'Banyak tas sekolah',
+            latin: "Haqā'ibu"
+          },
+          mufradExamples: [
+            { tag: 'Persiapan Sekolah', arabic: 'أَضَعُ الْكِتَابَ فِي الْحَقِيبَةِ', latin: "Aḍa'ul-kitāba fil-ḥaqībati", indo: 'Saya memasukkan buku ke dalam tas.' },
+            { tag: 'Warna Tas', arabic: 'حَقِيبَتِي لَوْنُهَا أَخْضَرُ', latin: 'Ḥaqībatī launuhā akhḍaru', indo: 'Tas saya berwarna hijau.' },
+            { tag: 'Berangkat Sekolah', arabic: 'أَحْمِلُ الْحَقِيبَةَ إِلَى الْمَدْرَسَةِ', latin: 'Aḥmilul-ḥaqībata ilal-madrasati', indo: 'Saya membawa tas ke sekolah.' }
+          ],
+          jamakExamples: [
+            { tag: 'Milik Siswa', arabic: 'هٰذِهِ حَقَائِبُ التَّلَامِيذِ', latin: 'Hādzihi ḥaqā’ibut-talāmīdzi', indo: 'Ini adalah tas-tas milik para siswa.' },
+            { tag: 'Di Rak Kelas', arabic: 'وَضَعَ الطُّلَّابُ الْحَقَائِبَ فِي الْخِزَانَةِ', latin: "Waḍa'aṭ-ṭullābul-ḥaqā’iba fil-khizānati", indo: 'Para siswa meletakkan tas-tas di dalam loker.' },
+            { tag: 'Di Toko Tas', arabic: 'فِي الدُّكَّانِ حَقَائِبُ جَمِيلَةٌ', latin: 'Fid-dukkāni ḥaqā’ibu jamīlatun', indo: 'Di toko ada banyak tas yang bagus.' }
+          ]
+        },
+        laptop: {
+          category: 'Elektronik (Isim)',
+          filterCategory: 'Elektronik',
+          shortName: 'Laptop',
+          icon: 'laptop_mac',
+          iconBg: 'bg-light-primary-container text-light-on-primary-container',
+          mufradLabel: '1 Laptop',
+          jamakLabel: 'Banyak Laptop',
+          mufrad: {
+            label: 'Bentuk Tunggal (1 Objek)',
+            arabic: 'حَاسُوبٌ',
+            indo: 'Laptop (1 laptop)',
+            latin: 'Hāsūbun'
+          },
+          jamak: {
+            label: 'Bentuk Jamak (Banyak Objek)',
+            arabic: 'حَوَاسِيبُ',
+            indo: 'Banyak laptop',
+            latin: 'Hawāsību'
+          },
+          mufradExamples: [
+            { tag: 'Belajar Digital', arabic: 'أَتَعَلَّمُ اللُّغَةَ بِالْحَاسُوبِ', latin: "Ata'allamul-lughata bil-ḥāsūbi", indo: 'Saya belajar bahasa dengan laptop.' },
+            { tag: 'Di Meja Belajar', arabic: 'الْحَاسُوبُ عَلَى الْمَكْتَبِ', latin: 'Al-ḥāsūbu ‘alal-maktabi', indo: 'Laptop berada di atas meja.' },
+            { tag: 'Mengerjakan Tugas', arabic: 'فَتَحْتُ الْحَاسُوبَ لِلْكِتَابَةِ', latin: 'Fataḥtul-ḥāsūba lil-kitābati', indo: 'Saya membuka laptop untuk menulis.' }
+          ],
+          jamakExamples: [
+            { tag: 'Di Laboratorium', arabic: 'فِي الْمَعْمَلِ حَوَاسِيبُ كَثِيرَةٌ', latin: "Fil-ma'mali ḥawāsību katsīratun", indo: 'Di laboratorium ada banyak laptop.' },
+            { tag: 'Belajar Bersama', arabic: 'اِسْتَخْدَمَ التَّلَامِيذُ الْحَوَاسِيبَ', latin: 'Istakhdamat-talāmīdzul-ḥawāsība', indo: 'Para siswa menggunakan laptop-laptop itu.' },
+            { tag: 'Perangkat Baru', arabic: 'وَصَلَتْ حَوَاسِيبُ حَدِيثَةٌ لِلْمَدْرَسَةِ', latin: 'Waṣalat ḥawāsību ḥadītsatun lil-madrasati', indo: 'Laptop-laptop modern telah tiba di sekolah.' }
+          ]
+        },
+        glasses: {
+          category: 'Benda Pribadi (Isim)',
+          filterCategory: 'Rumah',
+          shortName: 'Kacamata',
+          icon: 'eyeglasses',
+          iconBg: 'bg-light-tertiary-container text-light-on-tertiary-container',
+          mufradLabel: '1 Kacamata',
+          jamakLabel: 'Banyak Kacamata',
+          mufrad: {
+            label: 'Bentuk Tunggal (1 Objek)',
+            arabic: 'نَظَّارَةٌ',
+            indo: 'Kacamata (1 kacamata)',
+            latin: 'Naẓẓāratun'
+          },
+          jamak: {
+            label: 'Bentuk Jamak (Banyak Objek)',
+            arabic: 'نَظَّارَاتٌ',
+            indo: 'Banyak kacamata',
+            latin: 'Naẓẓārātun'
+          },
+          mufradExamples: [
+            { tag: 'Membaca', arabic: 'أَلْبَسُ النَّظَّارَةَ عِنْدَ الْقِرَاءَةِ', latin: "Albasun-naẓẓārata 'indal-qirā'ati", indo: 'Saya memakai kacamata saat membaca.' },
+            { tag: 'Benda Pribadi', arabic: 'نَظَّارَتِي جَدِيدَةٌ وَخَفِيفَةٌ', latin: 'Naẓẓāratī jadīdatun wa khafīfatun', indo: 'Kacamata saya baru dan ringan.' },
+            { tag: 'Menjaga Kebersihan', arabic: 'نَظَّفْتُ النَّظَّارَةَ بِالْمِنْدِيلِ', latin: 'Naẓẓaftun-naẓẓārata bil-mindīli', indo: 'Saya membersihkan kacamata dengan tisu.' }
+          ],
+          jamakExamples: [
+            { tag: 'Di Toko Kacamata', arabic: 'فِي الْمَتْجَرِ نَظَّارَاتٌ مُتَنَوِّعَةٌ', latin: 'Fil-matjari naẓẓārātun mutanawwi‘atun', indo: 'Di toko ada berbagai macam kacamata.' },
+            { tag: 'Koleksi Pribadi', arabic: 'عِنْدَ جَدِّي ثَلَاثُ نَظَّارَاتٍ', latin: "'Inda jaddī tsalātsu naẓẓārātin", indo: 'Kakek memiliki tiga buah kacamata.' },
+            { tag: 'Perlindungan Mata', arabic: 'تَحْمِي النَّظَّارَاتُ الشَّمْسِيَّةُ الْعَيْنَيْنِ', latin: "Taḥmin-naẓẓārātusy-syamsiyyatul-'ainaini", indo: 'Kacamata-kacamata hitam melindungi kedua mata.' }
+          ]
+        }
+      };
+
+      const catalogSource = Array.isArray(window.MUFRODAT_CATALOG) ? window.MUFRODAT_CATALOG : [];
+      catalogSource.forEach((entry) => {
+        if (vocabCatalog[entry.key]) return;
+        const lowerName = entry.name.toLowerCase();
+        vocabCatalog[entry.key] = {
+          category: entry.cat + ' (Isim)',
+          filterCategory: entry.cat,
+          shortName: entry.name,
+          icon: entry.icon,
+          iconBg: entry.bg || 'bg-light-primary-container text-light-on-primary-container',
+          mufradLabel: '1 ' + entry.name,
+          jamakLabel: 'Banyak ' + entry.name,
+          mufrad: {
+            label: 'Bentuk Tunggal (1 Objek)',
+            arabic: entry.mAr,
+            indo: entry.mIndo,
+            latin: entry.mLat
+          },
+          jamak: {
+            label: 'Bentuk Jamak (Banyak Objek)',
+            arabic: entry.jAr,
+            indo: entry.jIndo,
+            latin: entry.jLat
+          },
+          mufradExamples: [
+            { tag: entry.cat, arabic: 'هٰذَا ' + entry.mAr + ' جَمِيلٌ', latin: 'Hādzā ' + entry.mLat.toLowerCase() + ' jamīlun', indo: 'Ini adalah satu ' + lowerName + ' yang bagus.' },
+            { tag: 'Sehari-hari', arabic: 'أَرَى ' + entry.mAr + ' هُنَا', latin: 'Arā ' + entry.mLat.toLowerCase() + ' hunā', indo: 'Saya melihat satu ' + lowerName + ' di sini.' },
+            { tag: 'Kepemilikan', arabic: 'عِنْدِي ' + entry.mAr + ' وَاحِدٌ', latin: "'Indī " + entry.mLat.toLowerCase() + ' wāḥidun', indo: 'Saya memiliki satu ' + lowerName + '.' }
+          ],
+          jamakExamples: [
+            { tag: 'Bentuk Jamak', arabic: 'عِنْدَنَا ' + entry.jAr + ' كَثِيرَةٌ', latin: "'Indanā " + entry.jLat.toLowerCase() + ' katsīratun', indo: 'Kami memiliki banyak ' + lowerName + '.' },
+            { tag: entry.cat, arabic: 'هٰذِهِ ' + entry.jAr + ' جَدِيدَةٌ', latin: 'Hādzihi ' + entry.jLat.toLowerCase() + ' jadīdatun', indo: 'Ini adalah banyak ' + lowerName + ' yang baru.' },
+            { tag: 'Sehari-hari', arabic: 'رَأَيْتُ ' + entry.jAr + ' مُتَنَوِّعَةً', latin: "Ra'aitu " + entry.jLat.toLowerCase() + ' mutanawwi‘atan', indo: 'Saya melihat bermacam-macam ' + lowerName + '.' }
+          ]
+        };
+      });
+
+      function readJSON(key, fallback) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function writeJSON(key, value) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(value));
+        } catch (_) {}
+      }
+
+      function resolveWordKey() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const fromQuery = params.get('word');
+          if (fromQuery && vocabCatalog[fromQuery]) return fromQuery;
+        } catch (_) {}
+        try {
+          const fromStorage = window.localStorage.getItem('mufrodat_selected_detail');
+          if (fromStorage && vocabCatalog[fromStorage]) return fromStorage;
+        } catch (_) {}
+        return 'book';
+      }
+
+      const wordKey = resolveWordKey();
+      const currentEntry = vocabCatalog[wordKey] || vocabCatalog.book;
+      let playbackRate = 1.0;
+
+      function speakArabic(text, onDone) {
+        let doneCalled = false;
+        const finish = () => {
+          if (doneCalled) return;
+          doneCalled = true;
+          if (onDone) onDone();
+        };
+
+        if ('speechSynthesis' in window) {
+          try {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'ar-SA';
+            const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+            const arabicVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('ar'));
+            if (arabicVoice) utter.voice = arabicVoice;
+            utter.rate = playbackRate;
+            utter.onend = finish;
+            utter.onerror = finish;
+            window.speechSynthesis.speak(utter);
+          } catch (_) {}
+        }
+        if (onDone) setTimeout(finish, Math.round(1400 / playbackRate));
+      }
+
+      const mainAudioBtn = document.getElementById('main-audio-btn');
+      const mainAudioLabel = document.getElementById('main-audio-label');
+      const mainArabicWord = document.getElementById('main-arabic-word');
+      if (mainAudioBtn && mainAudioLabel && mainArabicWord) {
+        mainAudioBtn.addEventListener('click', () => {
+          mainAudioLabel.textContent = playbackRate < 1.0 ? 'Memutar Lambat...' : 'Memutar...';
+          speakArabic(mainArabicWord.textContent, () => {
+            mainAudioLabel.textContent = 'Putar Pelafalan';
+          });
+        });
+      }
+
+      const speedBtn = document.getElementById('speed-toggle-btn');
+      const speedLabel = document.getElementById('speed-label');
+      if (speedBtn && speedLabel) {
+        speedBtn.addEventListener('click', () => {
+          playbackRate = playbackRate === 1.0 ? 0.55 : 1.0;
+          speedLabel.textContent = playbackRate === 1.0 ? '1.0x' : '0.55x';
+          speedBtn.classList.toggle('bg-light-secondary-container/70', playbackRate < 1.0);
+          speedBtn.classList.toggle('text-light-on-secondary-container', playbackRate < 1.0);
+          speedBtn.classList.toggle('border-light-secondary/30', playbackRate < 1.0);
+        });
+      }
+
+      const exampleBtns = document.querySelectorAll('.example-audio-btn');
+      exampleBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const text = btn.dataset.speak;
+          if (!text) return;
+          speakArabic(text);
+        });
+      });
+
+      const bookmarkBtn = document.getElementById('bookmark-btn');
+      const bookmarkIcon = document.getElementById('bookmark-icon');
+      let saved = false;
+
+      function syncBookmarkUI() {
+        const savedList = readJSON('mufrodat_saved', null);
+        saved = Array.isArray(savedList) ? savedList.some((item) => item.key === wordKey) : false;
+        if (bookmarkIcon) {
+          bookmarkIcon.textContent = saved ? 'bookmark' : 'bookmark_border';
+          bookmarkIcon.style.fontVariationSettings = saved ? "'FILL' 1" : "'FILL' 0";
+        }
+      }
+
+      if (bookmarkBtn && bookmarkIcon) {
+        bookmarkBtn.addEventListener('click', () => {
+          let savedList = readJSON('mufrodat_saved', []);
+          if (!Array.isArray(savedList)) savedList = [];
+          saved = !saved;
+          if (saved) {
+            if (!savedList.some((item) => item.key === wordKey)) {
+              savedList.unshift({
+                key: wordKey,
+                category: currentEntry.filterCategory || 'Ruang Kelas',
+                search: (currentEntry.shortName + ' ' + currentEntry.mufrad.latin + ' ' + currentEntry.mufrad.arabic + ' ' + currentEntry.jamak.latin + ' ' + currentEntry.jamak.arabic).toLowerCase(),
+                mufradIndo: currentEntry.mufrad.indo,
+                mufradLatin: currentEntry.mufrad.latin,
+                mufradArabic: currentEntry.mufrad.arabic,
+                jamakIndo: currentEntry.jamak.indo,
+                jamakLatin: currentEntry.jamak.latin,
+                jamakArabic: currentEntry.jamak.arabic,
+                icon: currentEntry.icon,
+                iconBg: currentEntry.iconBg
+              });
+            }
+          } else {
+            savedList = savedList.filter((item) => item.key !== wordKey);
+          }
+          writeJSON('mufrodat_saved', savedList);
+          bookmarkIcon.textContent = saved ? 'bookmark' : 'bookmark_border';
+          bookmarkIcon.style.fontVariationSettings = saved ? "'FILL' 1" : "'FILL' 0";
+        });
+      }
+
+      const mufradBtn = document.getElementById('detail-mufrad-btn');
+      const jamakBtn = document.getElementById('detail-jamak-btn');
+      const mainFormLabel = document.getElementById('main-form-label');
+      const mainIndoWord = document.getElementById('main-indo-word');
+      const mainLatinWord = document.getElementById('main-latin-word');
+      const examplesCountLabel = document.getElementById('examples-count-label');
+
+      function renderExamples(formKey) {
+        const isMufrad = formKey === 'mufrad';
+        const examplesList = (isMufrad ? currentEntry.mufradExamples : currentEntry.jamakExamples) || currentEntry.examples || [];
+
+        if (examplesCountLabel) {
+          examplesCountLabel.textContent = isMufrad ? '3 Contoh Tunggal' : '3 Contoh Jamak';
+          examplesCountLabel.className = isMufrad
+            ? 'inline-flex items-center px-gutter-md py-1 rounded-full bg-light-primary-container/70 text-light-on-primary-container font-label text-label-sm border border-light-primary/20'
+            : 'inline-flex items-center px-gutter-md py-1 rounded-full bg-light-secondary-container/80 text-light-on-secondary-container font-label text-label-sm border border-light-secondary/20';
+        }
+
+        const cards = document.querySelectorAll('.example-card');
+        examplesList.forEach((ex, index) => {
+          const card = cards[index];
+          if (!card) return;
+          const tagEl = card.querySelector('.example-tag');
+          const speakEl = card.querySelector('.example-audio-btn');
+          const arabicEl = card.querySelector('.example-arabic');
+          const latinEl = card.querySelector('.example-latin');
+          const indoEl = card.querySelector('.example-indo');
+
+          if (tagEl) tagEl.textContent = ex.tag;
+          if (speakEl) speakEl.dataset.speak = ex.arabic;
+          if (arabicEl) arabicEl.textContent = ex.arabic;
+          if (latinEl) latinEl.textContent = ex.latin;
+          if (indoEl) indoEl.textContent = ex.indo;
+        });
+      }
+
+      function populateEntryMetadata() {
+        document.title = currentEntry.shortName + ' — Detail Mufrodat';
+        const catEl = document.getElementById('detail-category');
+        const mBtnLabel = document.getElementById('detail-mufrad-label');
+        const jBtnLabel = document.getElementById('detail-jamak-label');
+
+        if (catEl) catEl.textContent = currentEntry.category;
+        if (mBtnLabel) mBtnLabel.textContent = currentEntry.mufradLabel;
+        if (jBtnLabel) jBtnLabel.textContent = currentEntry.jamakLabel;
+      }
+
+      function setDetailForm(formKey) {
+        const data = currentEntry[formKey];
+        if (!data) return;
+
+        if (mainFormLabel) mainFormLabel.textContent = data.label;
+        if (mainArabicWord) mainArabicWord.textContent = data.arabic;
+        if (mainIndoWord) mainIndoWord.textContent = data.indo;
+        if (mainLatinWord) mainLatinWord.textContent = data.latin;
+
+        const isMufrad = formKey === 'mufrad';
+
+        if (mufradBtn && jamakBtn) {
+          mufradBtn.classList.toggle('bg-light-primary', isMufrad);
+          mufradBtn.classList.toggle('text-light-on-primary', isMufrad);
+          mufradBtn.classList.toggle('shadow-sm', isMufrad);
+          mufradBtn.classList.toggle('text-light-on-surface-variant', !isMufrad);
+          mufradBtn.setAttribute('aria-pressed', String(isMufrad));
+
+          jamakBtn.classList.toggle('bg-light-primary', !isMufrad);
+          jamakBtn.classList.toggle('text-light-on-primary', !isMufrad);
+          jamakBtn.classList.toggle('shadow-sm', !isMufrad);
+          jamakBtn.classList.toggle('text-light-on-surface-variant', isMufrad);
+          jamakBtn.setAttribute('aria-pressed', String(!isMufrad));
+        }
+
+        renderExamples(formKey);
+      }
+
+      if (mufradBtn) mufradBtn.addEventListener('click', () => setDetailForm('mufrad'));
+      if (jamakBtn) jamakBtn.addEventListener('click', () => setDetailForm('jamak'));
+
+      populateEntryMetadata();
+      setDetailForm('mufrad');
+      syncBookmarkUI();
+    })();
+  </script>
+
+
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').catch(()=>{}))</script></body></html>

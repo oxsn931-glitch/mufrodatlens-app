@@ -1,0 +1,2 @@
+{"name":"MufrodatLens","short_name":"Mufrodat","description":"Scan benda, belajar mufrodat bahasa Arab.","lang":"id","start_url":"splash-loading/SplashLoading.html","scope":"./","display":"standalone","orientation":"portrait","background_color":"#F8F9FF","theme_color":"#0F766E",
+"icons":[{"src":"ikon/ikon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"ikon/ikon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"ikon/ikon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}

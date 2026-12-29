@@ -1,0 +1,692 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mufrodat Tersimpan — MufrodatLens</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F59E0B',
+        'success': '#0F766E',
+        'warning': '#B45309',
+        'light-primary': '#0F766E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#99F6E4',
+        'light-on-primary-container': '#064E3B',
+        'light-secondary': '#B45309',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDE68A',
+        'light-on-secondary-container': '#78350F',
+        'light-tertiary': '#5B21B6',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E0E7FF',
+        'light-on-tertiary-container': '#312E81',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#E0F4F5',
+        'light-on-background': '#0F3554',
+        'light-surface': '#E0F4F5',
+        'light-surface-dim': '#BFE7EA',
+        'light-surface-bright': '#EDF9FA',
+        'light-surface-container-lowest': '#FFFDF4',
+        'light-surface-container-low': '#FFF6DF',
+        'light-surface-container': '#D4F0F2',
+        'light-surface-container-high': '#C6E8EC',
+        'light-surface-container-highest': '#B8E0E5',
+        'light-on-surface': '#0F3554',
+        'light-surface-variant': '#FFE8B3',
+        'light-on-surface-variant': '#334E68',
+        'light-outline': '#4A6B82',
+        'light-outline-variant': '#93C5D6',
+        'light-inverse-surface': '#0F3554',
+        'light-inverse-on-surface': '#E0F4F5',
+        'light-inverse-primary': '#5EEAD4',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#9BD0CE',
+        'dark-on-primary': '#0D4847',
+        'dark-primary-container': '#255A59',
+        'dark-on-primary-container': '#B8EDEB',
+        'dark-secondary': '#FFB95F',
+        'dark-on-secondary': '#5C3800',
+        'dark-secondary-container': '#563400',
+        'dark-on-secondary-container': '#FFAF40',
+        'dark-tertiary': '#9093FF',
+        'dark-on-tertiary': '#080079',
+        'dark-tertiary-container': '#7073FF',
+        'dark-on-tertiary-container': '#000000',
+        'dark-error': '#FA746F',
+        'dark-on-error': '#490006',
+        'dark-error-container': '#871F21',
+        'dark-on-error-container': '#FF9993',
+        'dark-background': '#000F21',
+        'dark-on-background': '#D7E6FF',
+        'dark-surface': '#000F21',
+        'dark-surface-dim': '#000F21',
+        'dark-surface-bright': '#002D53',
+        'dark-surface-container-lowest': '#000000',
+        'dark-surface-container-low': '#00142A',
+        'dark-surface-container': '#001A34',
+        'dark-surface-container-high': '#00203E',
+        'dark-surface-container-highest': '#002749',
+        'dark-on-surface': '#D7E6FF',
+        'dark-surface-variant': '#002749',
+        'dark-on-surface-variant': '#8AADDC',
+        'dark-outline': '#5477A4',
+        'dark-outline-variant': '#244A73',
+        'dark-inverse-surface': '#F8F9FF',
+        'dark-inverse-on-surface': '#46566C',
+        'dark-inverse-primary': '#336766',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Amiri"', 'sans-serif'],
+        'arabic': ['"Amiri"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'arabic-display': ['36px', { lineHeight: '52px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-display-mobile': ['32px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-lg': ['24px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    dialog::backdrop {
+      background-color: rgba(17, 20, 19, 0.55);
+    }
+  </style>
+<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0F766E"><link rel="apple-touch-icon" href="../ikon/ikon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"></head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <!-- Mobile App Shell -->
+  <div class="min-h-[100dvh] w-full max-w-md mx-auto bg-light-surface flex flex-col relative overflow-x-hidden" data-stitch-vh="min-h-[100dvh]===min-h-screen">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-20 bg-gradient-to-r from-light-surface-container-lowest via-light-surface-bright to-light-surface-container-low border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm shadow-sm">
+      <a href="../scan-kamera-utama/ScanKameraUtama.html" aria-label="Kembali ke Scan Kamera" class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant text-light-primary shadow-sm hover:bg-light-primary-container hover:border-light-primary/40 active:scale-95 transition-all duration-state-change shrink-0">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <div class="flex flex-col items-center text-center min-w-0">
+        <h1 class="font-headline text-title-lg font-extrabold tracking-tight text-light-on-surface leading-tight truncate" data-design-text-token="title-lg">Mufrodat Tersimpan</h1>
+        <span dir="rtl" lang="ar" class="font-arabic text-body-md font-bold text-light-primary leading-snug">مُفْرَدَاتِي</span>
+      </div>
+
+      <!-- Header Count Badge -->
+      <span id="saved-count-badge" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-xl bg-light-surface-container-lowest border border-light-primary/30 text-light-primary shadow-sm shrink-0">
+        <span class="material-symbols-outlined text-title-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bookmark</span>
+        <span class="font-mono text-mono-sm font-bold tabular-nums" data-design-text-token="mono-sm"><span id="saved-count-text">6</span> Kata</span>
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-lg py-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Search Bar -->
+      <div class="relative">
+        <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+        <input id="vocab-search" type="search" placeholder="Cari mufrodat, latin, atau arti..." aria-label="Cari mufrodat tersimpan" class="w-full pl-10 pr-gutter-lg py-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+      </div>
+
+      <!-- Category Filter Chips -->
+      <div role="tablist" aria-label="Filter kategori mufrodat" class="no-scrollbar flex items-center gap-gutter-sm overflow-x-auto">
+        <button type="button" data-filter="Semua" class="filter-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Semua</span>
+        </button>
+        <button type="button" data-filter="Di Rumah" class="filter-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-variant font-label text-label-md transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Di Rumah</span>
+        </button>
+        <button type="button" data-filter="Di Sekolah" class="filter-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-variant font-label text-label-md transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Di Sekolah</span>
+        </button>
+        <button type="button" data-filter="Barang Pribadi" class="filter-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-variant font-label text-label-md transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Barang Pribadi</span>
+        </button>
+        <button type="button" data-filter="Lainnya" class="filter-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-variant font-label text-label-md transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Lainnya</span>
+        </button>
+      </div>
+
+      <!-- Interactive Singular (Mufrad) vs Plural (Jamak) Switcher -->
+      <div role="group" aria-label="Pilih bentuk kata: tunggal atau banyak" class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant">
+        <button id="saved-mufrad-btn" type="button" aria-pressed="true" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary shadow-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">1 Objek</span>
+        </button>
+
+        <button id="saved-jamak-btn" type="button" aria-pressed="false" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">library_books</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Banyak Objek</span>
+        </button>
+      </div>
+
+      <!-- Quiz Launch Banner -->
+      <a href="../kuis-mufrodat/KuisMufrodat.html" class="bg-light-secondary-container text-light-on-secondary-container rounded-lg p-gutter-lg border border-light-outline-variant flex items-center justify-between gap-gutter-md hover:opacity-95 transition-opacity duration-state-change">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <span class="w-11 h-11 rounded-md bg-light-surface-container-lowest text-light-secondary flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">quiz</span>
+          </span>
+          <div class="min-w-0 flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-md text-light-on-secondary-container" data-design-text-token="title-md">Latihan Tebak Mufrodat</h2>
+            <p id="quiz-banner-subtitle" class="font-body text-body-sm text-light-on-secondary-container text-pretty" data-design-text-token="body-sm">Uji hafalanmu lewat 10 soal seru!</p>
+          </div>
+        </div>
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-secondary text-light-on-secondary shrink-0" aria-hidden="true">
+          <span class="material-symbols-outlined text-title-md">play_arrow</span>
+        </span>
+      </a>
+
+      <!-- Saved Vocabulary List -->
+      <section id="vocab-list" aria-label="Daftar Mufrodat Tersimpan" class="flex flex-col gap-gutter-md">
+
+        <!-- Item 1: Buku -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Ruang Kelas" data-search="buku kitabun كِتَابٌ banyak kutubun كُتُبٌ" data-mufrad-indo="Buku (1 buku)" data-mufrad-latin="Kitābun" data-mufrad-arabic="كِتَابٌ" data-jamak-indo="Banyak buku (kumpulan buku)" data-jamak-latin="Kutubun" data-jamak-arabic="كُتُبٌ" class="vocab-item bg-light-surface-container-lowest rounded-md p-gutter-lg border border-light-outline-variant flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+          <a href="../detail-mufrodat/DetailMufrodat.html" class="flex-1 min-w-0 flex items-center gap-gutter-md">
+            <span class="w-11 h-11 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-title-lg">menu_book</span>
+            </span>
+            <div class="min-w-0 flex flex-col gap-gutter-xs">
+              <span class="self-start font-label text-label-sm text-light-primary bg-light-surface-variant px-gutter-sm py-gutter-xs rounded-full" data-design-text-token="label-sm">Ruang Kelas</span>
+              <h2 class="saved-indo font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Buku (1 buku)</h2>
+              <p class="saved-latin font-body text-body-sm text-light-on-surface-variant italic" data-design-text-token="body-sm">Kitābun</p>
+            </div>
+          </a>
+
+          <div class="flex items-center gap-gutter-md shrink-0">
+            <p dir="rtl" lang="ar" class="saved-arabic font-arabic text-arabic-lg text-light-on-surface" data-design-text-token="arabic-lg">كِتَابٌ</p>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" data-speak="كِتَابٌ" aria-label="Putar audio Buku" class="speak-btn inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+              </button>
+              <button type="button" aria-label="Hapus Buku dari tersimpan" class="remove-btn inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-accent hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bookmark</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 2: Pena -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Alat Tulis" data-search="pena pulpen qalamun قَلَمٌ banyak aqlamun أَقْلَامٌ" data-mufrad-indo="Pena (1 pena)" data-mufrad-latin="Qalamun" data-mufrad-arabic="قَلَمٌ" data-jamak-indo="Banyak pena (kumpulan pena)" data-jamak-latin="Aqlāmun" data-jamak-arabic="أَقْلَامٌ" class="vocab-item bg-light-surface-container-lowest rounded-md p-gutter-lg border border-light-outline-variant flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+          <a href="../detail-mufrodat/DetailMufrodat.html" class="flex-1 min-w-0 flex items-center gap-gutter-md">
+            <span class="w-11 h-11 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-title-lg">edit</span>
+            </span>
+            <div class="min-w-0 flex flex-col gap-gutter-xs">
+              <span class="self-start font-label text-label-sm text-light-primary bg-light-surface-variant px-gutter-sm py-gutter-xs rounded-full" data-design-text-token="label-sm">Alat Tulis</span>
+              <h2 class="saved-indo font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Pena (1 pena)</h2>
+              <p class="saved-latin font-body text-body-sm text-light-on-surface-variant italic" data-design-text-token="body-sm">Qalamun</p>
+            </div>
+          </a>
+
+          <div class="flex items-center gap-gutter-md shrink-0">
+            <p dir="rtl" lang="ar" class="saved-arabic font-arabic text-arabic-lg text-light-on-surface" data-design-text-token="arabic-lg">قَلَمٌ</p>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" data-speak="قَلَمٌ" aria-label="Putar audio Pena" class="speak-btn inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+              </button>
+              <button type="button" aria-label="Hapus Pena dari tersimpan" class="remove-btn inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-accent hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bookmark</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 3: Meja -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Ruang Kelas" data-search="meja maktabun مَكْتَبٌ banyak makatibu مَكَاتِبُ" data-mufrad-indo="Meja (1 meja)" data-mufrad-latin="Maktabun" data-mufrad-arabic="مَكْتَبٌ" data-jamak-indo="Banyak meja" data-jamak-latin="Makātibu" data-jamak-arabic="مَكَاتِبُ" class="vocab-item bg-light-surface-container-lowest rounded-md p-gutter-lg border border-light-outline-variant flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+          <a href="../detail-mufrodat/DetailMufrodat.html" class="flex-1 min-w-0 flex items-center gap-gutter-md">
+            <span class="w-11 h-11 rounded-md bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-title-lg">table_restaurant</span>
+            </span>
+            <div class="min-w-0 flex flex-col gap-gutter-xs">
+              <span class="self-start font-label text-label-sm text-light-primary bg-light-surface-variant px-gutter-sm py-gutter-xs rounded-full" data-design-text-token="label-sm">Ruang Kelas</span>
+              <h2 class="saved-indo font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Meja (1 meja)</h2>
+              <p class="saved-latin font-body text-body-sm text-light-on-surface-variant italic" data-design-text-token="body-sm">Maktabun</p>
+            </div>
+          </a>
+
+          <div class="flex items-center gap-gutter-md shrink-0">
+            <p dir="rtl" lang="ar" class="saved-arabic font-arabic text-arabic-lg text-light-on-surface" data-design-text-token="arabic-lg">مَكْتَبٌ</p>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" data-speak="مَكْتَبٌ" aria-label="Putar audio Meja Tulis" class="speak-btn inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+              </button>
+              <button type="button" aria-label="Hapus Meja Tulis dari tersimpan" class="remove-btn inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-accent hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bookmark</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 4: Kursi -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Ruang Kelas" data-search="kursi kursiyyun كُرْسِيٌّ banyak karasiyyu كَرَاسِيُّ" data-mufrad-indo="Kursi (1 kursi)" data-mufrad-latin="Kursiyyun" data-mufrad-arabic="كُرْسِيٌّ" data-jamak-indo="Banyak kursi" data-jamak-latin="Karāsiyyu" data-jamak-arabic="كَرَاسِيُّ" class="vocab-item bg-light-surface-container-lowest rounded-md p-gutter-lg border border-light-outline-variant flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+          <a href="../detail-mufrodat/DetailMufrodat.html" class="flex-1 min-w-0 flex items-center gap-gutter-md">
+            <span class="w-11 h-11 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-title-lg">chair</span>
+            </span>
+            <div class="min-w-0 flex flex-col gap-gutter-xs">
+              <span class="self-start font-label text-label-sm text-light-primary bg-light-surface-variant px-gutter-sm py-gutter-xs rounded-full" data-design-text-token="label-sm">Ruang Kelas</span>
+              <h2 class="saved-indo font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Kursi (1 kursi)</h2>
+              <p class="saved-latin font-body text-body-sm text-light-on-surface-variant italic" data-design-text-token="body-sm">Kursiyyun</p>
+            </div>
+          </a>
+
+          <div class="flex items-center gap-gutter-md shrink-0">
+            <p dir="rtl" lang="ar" class="saved-arabic font-arabic text-arabic-lg text-light-on-surface" data-design-text-token="arabic-lg">كُرْسِيٌّ</p>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" data-speak="كُرْسِيٌّ" aria-label="Putar audio Kursi" class="speak-btn inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+              </button>
+              <button type="button" aria-label="Hapus Kursi dari tersimpan" class="remove-btn inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-accent hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bookmark</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 5: Cangkir -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Rumah" data-search="cangkir gelas kubun كُوبٌ banyak akwabun أَكْوَابٌ" data-mufrad-indo="Cangkir (1 cangkir)" data-mufrad-latin="Kūbun" data-mufrad-arabic="كُوبٌ" data-jamak-indo="Banyak cangkir" data-jamak-latin="Akwābun" data-jamak-arabic="أَكْوَابٌ" class="vocab-item bg-light-surface-container-lowest rounded-md p-gutter-lg border border-light-outline-variant flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+          <a href="../detail-mufrodat/DetailMufrodat.html" class="flex-1 min-w-0 flex items-center gap-gutter-md">
+            <span class="w-11 h-11 rounded-md bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-title-lg">local_cafe</span>
+            </span>
+            <div class="min-w-0 flex flex-col gap-gutter-xs">
+              <span class="self-start font-label text-label-sm text-light-primary bg-light-surface-variant px-gutter-sm py-gutter-xs rounded-full" data-design-text-token="label-sm">Rumah</span>
+              <h2 class="saved-indo font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Cangkir (1 cangkir)</h2>
+              <p class="saved-latin font-body text-body-sm text-light-on-surface-variant italic" data-design-text-token="body-sm">Kūbun</p>
+            </div>
+          </a>
+
+          <div class="flex items-center gap-gutter-md shrink-0">
+            <p dir="rtl" lang="ar" class="saved-arabic font-arabic text-arabic-lg text-light-on-surface" data-design-text-token="arabic-lg">كُوبٌ</p>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" data-speak="كُوبٌ" aria-label="Putar audio Cangkir" class="speak-btn inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+              </button>
+              <button type="button" aria-label="Hapus Cangkir dari tersimpan" class="remove-btn inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-accent hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bookmark</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 6: Tas -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Alat Tulis" data-search="tas haqibatun حَقِيبَةٌ banyak haqaibu حَقَائِبُ" data-mufrad-indo="Tas sekolah (1 tas)" data-mufrad-latin="Haqībatun" data-mufrad-arabic="حَقِيبَةٌ" data-jamak-indo="Banyak tas sekolah" data-jamak-latin="Haqā&#39;ibu" data-jamak-arabic="حَقَائِبُ" class="vocab-item bg-light-surface-container-lowest rounded-md p-gutter-lg border border-light-outline-variant flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+          <a href="../detail-mufrodat/DetailMufrodat.html" class="flex-1 min-w-0 flex items-center gap-gutter-md">
+            <span class="w-11 h-11 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-title-lg">backpack</span>
+            </span>
+            <div class="min-w-0 flex flex-col gap-gutter-xs">
+              <span class="self-start font-label text-label-sm text-light-primary bg-light-surface-variant px-gutter-sm py-gutter-xs rounded-full" data-design-text-token="label-sm">Alat Tulis</span>
+              <h2 class="saved-indo font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Tas sekolah (1 tas)</h2>
+              <p class="saved-latin font-body text-body-sm text-light-on-surface-variant italic" data-design-text-token="body-sm">Haqībatun</p>
+            </div>
+          </a>
+
+          <div class="flex items-center gap-gutter-md shrink-0">
+            <p dir="rtl" lang="ar" class="saved-arabic font-arabic text-arabic-lg text-light-on-surface" data-design-text-token="arabic-lg">حَقِيبَةٌ</p>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" data-speak="حَقِيبَةٌ" aria-label="Putar audio Tas Sekolah" class="speak-btn inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+              </button>
+              <button type="button" aria-label="Hapus Tas Sekolah dari tersimpan" class="remove-btn inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-accent hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bookmark</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Empty State -->
+      <div id="empty-state" hidden class="bg-light-surface-container-low rounded-xl p-gutter-xl border border-light-outline-variant text-center flex flex-col items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant" aria-hidden="true">bookmark_remove</span>
+        <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Belum ada mufrodat cocok</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Coba kata kunci lain atau pindai objek baru melalui kamera.
+        </p>
+      </div>
+
+    </main>
+
+    <!-- Persistent Bottom Navigation Bar (Shell Parity) -->
+    <nav aria-label="Navigasi Utama" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-30 bg-gradient-to-t from-light-surface-container-lowest via-light-surface-bright to-light-surface-container-low/95 backdrop-blur-md border-t border-light-outline-variant rounded-t-xl shadow-lg px-gutter-md py-gutter-sm">
+      <ul class="grid grid-cols-4 items-center gap-gutter-xs">
+        <li>
+          <a href="../scan-kamera-utama/ScanKameraUtama.html" class="group flex flex-col items-center gap-1 py-gutter-xs">
+            <span class="inline-flex items-center justify-center w-12 h-8 rounded-full bg-light-surface-container/70 text-light-on-surface-variant group-hover:bg-light-primary-container group-hover:text-light-on-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">center_focus_strong</span>
+            </span>
+            <span class="font-label text-label-sm text-light-on-surface-variant group-hover:text-light-on-surface transition-colors duration-state-change" data-design-text-token="label-sm">Scan</span>
+          </a>
+        </li>
+        <li>
+          <a href="../kamus-mufrodat/KamusMufrodat.html" class="group flex flex-col items-center gap-1 py-gutter-xs">
+            <span class="inline-flex items-center justify-center w-12 h-8 rounded-full bg-light-surface-container/70 text-light-on-surface-variant group-hover:bg-light-primary-container group-hover:text-light-on-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+            </span>
+            <span class="font-label text-label-sm text-light-on-surface-variant group-hover:text-light-on-surface transition-colors duration-state-change" data-design-text-token="label-sm">Kamus</span>
+          </a>
+        </li>
+        <li>
+          <a href="../riwayat-scan/RiwayatScan.html" class="group flex flex-col items-center gap-1 py-gutter-xs">
+            <span class="inline-flex items-center justify-center w-12 h-8 rounded-full bg-light-surface-container/70 text-light-on-surface-variant group-hover:bg-light-tertiary-container group-hover:text-light-on-tertiary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">history</span>
+            </span>
+            <span class="font-label text-label-sm text-light-on-surface-variant group-hover:text-light-on-surface transition-colors duration-state-change" data-design-text-token="label-sm">Riwayat</span>
+          </a>
+        </li>
+        <li>
+          <a href="#tersimpan" aria-current="page" class="group flex flex-col items-center gap-1 py-gutter-xs">
+            <span class="inline-flex items-center justify-center w-12 h-8 rounded-full bg-light-primary text-light-on-primary shadow-sm transition-transform duration-state-change group-active:scale-95">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bookmarks</span>
+            </span>
+            <span class="font-label text-label-sm font-bold text-light-primary" data-design-text-token="label-sm">Tersimpan</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const drawer = document.getElementById('sidebar-drawer');
+      const openDrawerBtn = document.getElementById('open-drawer-btn');
+      const closeDrawerBtn = document.getElementById('close-drawer-btn');
+      if (drawer && openDrawerBtn && closeDrawerBtn) {
+        openDrawerBtn.addEventListener('click', () => drawer.showModal());
+        closeDrawerBtn.addEventListener('click', () => drawer.close());
+        drawer.addEventListener('click', (e) => {
+          if (e.target === drawer) drawer.close();
+        });
+      }
+
+      function readSaved() {
+        try {
+          const raw = window.localStorage.getItem('mufrodat_saved');
+          return raw ? JSON.parse(raw) : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function writeSaved(list) {
+        try {
+          window.localStorage.setItem('mufrodat_saved', JSON.stringify(list));
+        } catch (_) {}
+      }
+
+      const vocabList = document.getElementById('vocab-list');
+      const storedSaved = readSaved();
+      const storedRemoved = (function () {
+        try {
+          const raw = window.localStorage.getItem('mufrodat_saved_removed');
+          return raw ? JSON.parse(raw) : [];
+        } catch (_) {
+          return [];
+        }
+      })();
+      const savedKeysSet = new Set(Array.isArray(storedSaved) ? storedSaved.map((s) => s && s.key).filter(Boolean) : []);
+      const removedSet = new Set(Array.isArray(storedRemoved) ? storedRemoved.filter((k) => !savedKeysSet.has(k)) : []);
+      const builtInKeys = ['book', 'pen', 'desk', 'chair', 'cup', 'bag'];
+      document.querySelectorAll('.vocab-item').forEach((el, idx) => {
+        if (!el.dataset.key && builtInKeys[idx]) el.dataset.key = builtInKeys[idx];
+        if (el.dataset.key && removedSet.has(el.dataset.key)) {
+          el.dataset.removed = 'true';
+        }
+      });
+
+      if (Array.isArray(storedSaved) && vocabList) {
+        storedSaved.forEach((entry) => {
+          if (!entry || !entry.key) return;
+          const existing = vocabList.querySelector('.vocab-item[data-key="' + entry.key + '"]');
+          if (!existing) {
+            const article = document.createElement('article');
+            article.dataset.key = entry.key;
+            article.dataset.category = entry.category || 'Rumah';
+            article.dataset.search = entry.search || '';
+            article.dataset.mufradIndo = entry.mufradIndo || '';
+            article.dataset.mufradLatin = entry.mufradLatin || '';
+            article.dataset.mufradArabic = entry.mufradArabic || '';
+            article.dataset.jamakIndo = entry.jamakIndo || entry.mufradIndo || '';
+            article.dataset.jamakLatin = entry.jamakLatin || entry.mufradLatin || '';
+            article.dataset.jamakArabic = entry.jamakArabic || entry.mufradArabic || '';
+            article.className = 'vocab-item bg-light-surface-container-lowest rounded-md p-gutter-lg border border-light-outline-variant flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change';
+            article.innerHTML =
+              '<a href="../detail-mufrodat/DetailMufrodat.html?word=' + encodeURIComponent(entry.key) + '" class="flex-1 min-w-0 flex items-center gap-gutter-md">' +
+                '<span class="w-11 h-11 rounded-md ' + (entry.iconBg || 'bg-light-tertiary-container text-light-on-tertiary-container') + ' flex items-center justify-center shrink-0" aria-hidden="true">' +
+                  '<span class="material-symbols-outlined text-title-lg">' + (entry.icon || 'eyeglasses') + '</span>' +
+                '</span>' +
+                '<div class="min-w-0 flex flex-col gap-gutter-xs">' +
+                  '<span class="self-start font-label text-label-sm text-light-primary bg-light-surface-variant px-gutter-sm py-gutter-xs rounded-full" data-design-text-token="label-sm">' + (entry.category || 'Rumah') + '</span>' +
+                  '<h2 class="saved-indo font-title text-title-md text-light-on-surface" data-design-text-token="title-md">' + (entry.mufradIndo || '') + '</h2>' +
+                  '<p class="saved-latin font-body text-body-sm text-light-on-surface-variant italic" data-design-text-token="body-sm">' + (entry.mufradLatin || '') + '</p>' +
+                '</div>' +
+              '</a>' +
+              '<div class="flex items-center gap-gutter-sm shrink-0">' +
+                '<p dir="rtl" lang="ar" class="saved-arabic font-arabic text-arabic-lg text-light-on-surface" data-design-text-token="arabic-lg">' + (entry.mufradArabic || '') + '</p>' +
+                '<button type="button" data-speak="' + (entry.mufradArabic || '') + '" aria-label="Putar audio" class="speak-btn inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-variant transition-colors duration-state-change">' +
+                  '<span class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>' +
+                '</button>' +
+                '<button type="button" aria-label="Hapus dari tersimpan" class="remove-btn inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-accent hover:bg-light-error-container hover:text-light-on-error-container transition-colors duration-state-change">' +
+                  '<span class="material-symbols-outlined text-title-md" style="font-variation-settings: \'FILL\' 1;" aria-hidden="true">bookmark</span>' +
+                '</button>' +
+              '</div>';
+            vocabList.prepend(article);
+          }
+        });
+      }
+
+      let activeCategory = 'Semua';
+      const searchInput = document.getElementById('vocab-search');
+      const chips = document.querySelectorAll('.filter-chip');
+      const items = document.querySelectorAll('.vocab-item');
+      const emptyState = document.getElementById('empty-state');
+      const countText = document.getElementById('saved-count-text');
+
+      function applyFilters() {
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        items.forEach((item) => {
+          if (item.dataset.removed === 'true') {
+            item.hidden = true;
+            return;
+          }
+          const rawCat = item.dataset.category || '';
+          const normCat = (rawCat === 'Ruang Kelas' || rawCat === 'Alat Tulis') ? 'Di Sekolah' : (rawCat === 'Rumah' ? 'Di Rumah' : rawCat);
+          const catMatch = activeCategory === 'Semua' || normCat === activeCategory || rawCat === activeCategory;
+          const searchMatch = !query || (item.dataset.search || '').toLowerCase().includes(query);
+          const show = catMatch && searchMatch;
+          item.hidden = !show;
+          if (show) visibleCount += 1;
+        });
+
+        if (emptyState) emptyState.hidden = visibleCount > 0;
+        if (countText) countText.textContent = String(visibleCount);
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeCategory = chip.dataset.filter;
+          chips.forEach((c) => {
+            const isSelected = c === chip;
+            c.className = isSelected
+              ? 'filter-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change'
+              : 'filter-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-variant font-label text-label-md transition-colors duration-state-change';
+          });
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+
+      const savedMufradBtn = document.getElementById('saved-mufrad-btn');
+      const savedJamakBtn = document.getElementById('saved-jamak-btn');
+
+      function setSavedForm(form) {
+        const isMufrad = form === 'mufrad';
+        items.forEach((item) => {
+          const indo = isMufrad ? item.dataset.mufradIndo : item.dataset.jamakIndo;
+          const latin = isMufrad ? item.dataset.mufradLatin : item.dataset.jamakLatin;
+          const arabic = isMufrad ? item.dataset.mufradArabic : item.dataset.jamakArabic;
+
+          const indoEl = item.querySelector('.saved-indo');
+          const latinEl = item.querySelector('.saved-latin');
+          const arabicEl = item.querySelector('.saved-arabic');
+          const speakEl = item.querySelector('.speak-btn');
+
+          if (indoEl && indo) indoEl.textContent = indo;
+          if (latinEl && latin) latinEl.textContent = latin;
+          if (arabicEl && arabic) arabicEl.textContent = arabic;
+          if (speakEl && arabic) speakEl.dataset.speak = arabic;
+        });
+
+        if (savedMufradBtn && savedJamakBtn) {
+          savedMufradBtn.classList.toggle('bg-light-primary', isMufrad);
+          savedMufradBtn.classList.toggle('text-light-on-primary', isMufrad);
+          savedMufradBtn.classList.toggle('shadow-sm', isMufrad);
+          savedMufradBtn.classList.toggle('text-light-on-surface-variant', !isMufrad);
+          savedMufradBtn.setAttribute('aria-pressed', String(isMufrad));
+
+          savedJamakBtn.classList.toggle('bg-light-primary', !isMufrad);
+          savedJamakBtn.classList.toggle('text-light-on-primary', !isMufrad);
+          savedJamakBtn.classList.toggle('shadow-sm', !isMufrad);
+          savedJamakBtn.classList.toggle('text-light-on-surface-variant', isMufrad);
+          savedJamakBtn.setAttribute('aria-pressed', String(!isMufrad));
+        }
+      }
+
+      if (savedMufradBtn) savedMufradBtn.addEventListener('click', () => setSavedForm('mufrad'));
+      if (savedJamakBtn) savedJamakBtn.addEventListener('click', () => setSavedForm('jamak'));
+
+      document.querySelectorAll('.speak-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const word = btn.dataset.speak;
+          if (word && 'speechSynthesis' in window) {
+            try {
+              window.speechSynthesis.cancel();
+              const utter = new SpeechSynthesisUtterance(word);
+              utter.lang = 'ar-SA';
+              window.speechSynthesis.speak(utter);
+            } catch (_) {}
+          }
+        });
+      });
+
+      document.querySelectorAll('.remove-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const card = btn.closest('.vocab-item');
+          if (card) {
+            card.dataset.removed = 'true';
+            const key = card.dataset.key;
+            const currentSaved = readSaved();
+            if (key && Array.isArray(currentSaved)) {
+              writeSaved(currentSaved.filter((s) => s.key !== key));
+            }
+            if (key && builtInKeys.includes(key)) {
+              removedSet.add(key);
+              try {
+                window.localStorage.setItem('mufrodat_saved_removed', JSON.stringify(Array.from(removedSet)));
+              } catch (_) {}
+            }
+            applyFilters();
+          }
+        });
+      });
+
+      applyFilters();
+    })();
+  </script>
+
+
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').catch(()=>{}))</script></body></html>
