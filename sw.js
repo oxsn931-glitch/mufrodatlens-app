@@ -1,4 +1,4 @@
-const VERSI = 'mufrodat-20261229041301';
+const VERSI = 'mufrodat-20261229044611';
 const INTI = ["./", "index.html", "manifest.webmanifest", "deteksi.js", "kelas.js", "ikon/ikon-192.png", "ikon/ikon-512.png", "model/yolov8n-oiv7.onnx", "scan-kamera-utama/images/image_1.png", "splash-loading/SplashLoading.html", "scan-kamera-utama/ScanKameraUtama.html", "kamus-mufrodat/KamusMufrodat.html", "riwayat-scan/RiwayatScan.html", "mufrodat-tersimpan/MufrodatTersimpan.html", "keluar-aplikasi/KeluarAplikasi.html", "kuis-mufrodat/KuisMufrodat.html", "detail-mufrodat/DetailMufrodat.html", "detail-mufrodat-tunggal/DetailMufrodatTunggal.html", "detail-mufrodat-jamak/DetailMufrodatJamak.html"];
 const LUAR = ['cdn.jsdelivr.net', 'cdn.tailwindcss.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 self.addEventListener('install', (e) => {

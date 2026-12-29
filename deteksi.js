@@ -35,7 +35,16 @@ const Deteksi = (() => {
       const cx = d[bj], cy = d[K + bj], bw = d[2 * K + bj], bh = d[3 * K + bj];
       hasil[kunci] = { kunci, skor: best, kotak: [(cx - bw / 2 - dx) / nw, (cy - bh / 2 - dy) / nh, bw / nw, bh / nh] };
     }
-    return Object.values(hasil).sort((a, b) => b.skor - a.skor).slice(0, 3);
+    // Buang kotak yang menumpuk di benda yang sama (mis. 'kacamata' dan 'kacamata hitam'): sisakan yang skornya tertinggi
+    const urut = Object.values(hasil).sort((a, b) => b.skor - a.skor), simpan = [];
+    for (const d of urut) if (simpan.every((k) => iou(k.kotak, d.kotak) < 0.5)) simpan.push(d);
+    return simpan.slice(0, 3);
+  }
+  function iou(a, b) {
+    const x1 = Math.max(a[0], b[0]), y1 = Math.max(a[1], b[1]);
+    const x2 = Math.min(a[0] + a[2], b[0] + b[2]), y2 = Math.min(a[1] + a[3], b[1] + b[3]);
+    const i = Math.max(0, x2 - x1) * Math.max(0, y2 - y1);
+    return i / (a[2] * a[3] + b[2] * b[3] - i || 1);
   }
   return { siap, jalankan };
 })();
